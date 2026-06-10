@@ -1,0 +1,256 @@
+{
+  "module": "seaborn",
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction to Seaborn",
+      "overview": "Seaborn is a statistical visualization library built on Matplotlib that creates beautiful charts with minimal code.",
+      "beginnerTheory": "Seaborn provides a high-level interface for drawing attractive and informative statistical graphics. It integrates with Pandas DataFrames natively — just pass the DataFrame and column names. It automatically handles colors, statistics, and aesthetics that would take many lines in raw Matplotlib.",
+      "advancedTheory": "Seaborn works on top of Matplotlib's Axes system. Every Seaborn function returns an Axes object (or FacetGrid for multi-panel plots) that you can further customize with Matplotlib methods. The library handles grouping, color palettes, confidence intervals, and KDE estimation automatically.",
+      "whyItExists": "Matplotlib is powerful but verbose — creating a grouped box plot with custom colors, statistics, and grid takes 20+ lines. Seaborn achieves the same in 2-3 lines while looking better by default.",
+      "realWorldExample": "Data scientists at Airbnb use Seaborn for exploratory data analysis to quickly visualize distributions, correlations, and patterns in booking data.",
+      "businessExample": "A financial analyst uses sns.heatmap(df.corr()) in one line to visualize which economic indicators are most correlated with company revenue.",
+      "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport numpy as np\n\n# Load a built-in dataset\ndf = sns.load_dataset('iris')\n\n# Set theme\nsns.set_theme(style='whitegrid', palette='husl', font_scale=1.1)\n\nfig, axes = plt.subplots(1, 3, figsize=(14, 5))\n\nsns.histplot(data=df, x='sepal_length', hue='species', ax=axes[0], kde=True)\naxes[0].set_title('Sepal Length Distribution')\n\nsns.scatterplot(data=df, x='sepal_length', y='petal_length',\n                hue='species', style='species', ax=axes[1], s=70)\naxes[1].set_title('Sepal vs Petal Length')\n\nsns.boxplot(data=df, x='species', y='petal_width', ax=axes[2], palette='Set2')\naxes[2].set_title('Petal Width by Species')\n\nplt.suptitle('Seaborn Iris Dataset Overview', fontsize=14)\nplt.tight_layout()\nplt.show()\n\nprint(df.describe().round(2))",
+      "explanation": [
+        {"code": "sns.set_theme(style='whitegrid', palette='husl')", "explanation": "Sets global Seaborn theme. style controls grid/background; palette sets the default color scheme."},
+        {"code": "sns.histplot(data=df, x='sepal_length', hue='species', kde=True)", "explanation": "Histogram with hue groups and a KDE curve overlay — all in one line."},
+        {"code": "hue='species'", "explanation": "Colors data points/bars by the 'species' column — automatic legend."},
+        {"code": "sns.load_dataset('iris')", "explanation": "Loads a built-in sample dataset. Other options: 'tips', 'titanic', 'penguins'."}
+      ],
+      "commonMistakes": [
+        "Mixing sns and plt inconsistently — always finish with plt.show()",
+        "Not setting the theme before plotting — default is less polished",
+        "Passing the whole DataFrame when only specific columns are needed"
+      ],
+      "debuggingTips": [
+        "If hue doesn't apply, make sure the column is categorical (use df.astype('category'))",
+        "Use sns.reset_defaults() if styles bleed into other plots",
+        "Check sns.color_palette() to preview the current palette"
+      ],
+      "practiceExercises": [
+        {"title": "Salary Distribution", "description": "Using the employees dataset, create a Seaborn histogram of salaries with KDE overlay, colored by Department.", "hint": "Use sns.histplot(data=df, x='Salary', hue='Department', kde=True)", "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\n\n# df is the employees dataset\n# Create histogram\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Multi-panel Overview", "description": "Create a 2x2 Seaborn dashboard for the students dataset showing marks distribution, grade counts, marks by gender box plot, and attendance scatter.", "hint": "Use fig, axes = plt.subplots(2,2) and pass ax= to each seaborn call"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does sns.set_theme() do?", "options": ["Loads data", "Sets global style for all subsequent plots", "Creates a subplot grid", "Applies to single plot only"], "correctAnswer": 1},
+        {"question": "What does the hue parameter do in Seaborn?", "options": ["Changes brightness", "Colors by a categorical variable", "Applies a gradient", "Controls transparency"], "correctAnswer": 1},
+        {"question": "Seaborn is built on top of which library?", "options": ["Plotly", "NumPy", "Matplotlib", "Pandas"], "correctAnswer": 2}
+      ],
+      "interviewQuestions": [
+        "What are the advantages of Seaborn over raw Matplotlib?",
+        "How do you further customize a Seaborn plot using Matplotlib?",
+        "What is the difference between sns.set_theme() and sns.set_style()?"
+      ]
+    },
+    {
+      "id": "histplot",
+      "title": "Histplot & KDE",
+      "overview": "sns.histplot() creates histograms with optional KDE curves; sns.kdeplot() creates smooth density estimates.",
+      "beginnerTheory": "histplot combines a histogram with an optional KDE (Kernel Density Estimate) curve. KDE is a smooth version of the histogram that estimates the probability density function of the data. Use kde=True to overlay the KDE on the histogram.",
+      "advancedTheory": "The stat parameter controls what the Y axis represents: 'count' (default), 'frequency', 'probability', 'density'. The binwidth or bins parameter controls histogram resolution. kdeplot independently lets you control bw_adjust (bandwidth), fill=True for filled KDE, and multiple='stack'/'layer' for grouped KDEs.",
+      "whyItExists": "Histograms are sensitive to bin count. KDE provides a smooth, bin-count-independent view of data distribution — essential for comparing distributions and identifying multimodality.",
+      "realWorldExample": "A healthcare researcher uses sns.histplot with KDE to compare blood pressure distributions between control and treatment groups.",
+      "businessExample": "An e-commerce platform uses KDE to compare order value distributions before and after a promotional campaign.",
+      "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\n\nsns.set_theme(style='whitegrid', palette='muted')\nnp.random.seed(42)\n\ndf_data = pd.DataFrame({\n    'score': np.concatenate([\n        np.random.normal(65, 12, 150),\n        np.random.normal(80, 8, 100)\n    ]),\n    'group': ['Class A']*150 + ['Class B']*100\n})\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5))\n\n# Histplot with KDE\nsns.histplot(data=df_data, x='score', hue='group', kde=True,\n             ax=ax1, bins=25, alpha=0.6, stat='density')\nax1.set_title('Score Distribution with KDE')\n\n# Pure KDE plot\nsns.kdeplot(data=df_data, x='score', hue='group', fill=True,\n            ax=ax2, alpha=0.4, bw_adjust=0.8)\nax2.set_title('KDE — Score Density')\n\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "sns.histplot(..., kde=True, stat='density')", "explanation": "kde=True overlays a KDE curve. stat='density' normalizes Y axis so KDE and histogram are on the same scale."},
+        {"code": "sns.kdeplot(..., fill=True, bw_adjust=0.8)", "explanation": "fill=True creates filled KDE. bw_adjust < 1 makes the curve more sensitive to data details."},
+        {"code": "multiple='stack'", "explanation": "When multiple groups, stack bars on top of each other instead of overlapping."}
+      ],
+      "commonMistakes": [
+        "Using kde=True without stat='density' — curves and bars won't be on the same Y scale",
+        "Setting bw_adjust too high — over-smoothing hides real distribution features",
+        "Forgetting to set alpha when overlapping histograms"
+      ],
+      "debuggingTips": [
+        "If kde curve doesn't match histogram height, use stat='density'",
+        "For bimodal detection, try different bw_adjust values",
+        "Use stat='probability' to show proportions that sum to 1"
+      ],
+      "practiceExercises": [
+        {"title": "Marks KDE Comparison", "description": "Create overlapping KDE plots for male and female student marks. Use fill=True and different colors.", "hint": "Filter df by Gender column", "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\n\n# df is the students dataset\n# Create KDE plot comparing genders\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Multi-column Distribution Grid", "description": "Create a 2x2 grid showing KDE distributions for all numeric columns in the employees dataset (Age, Salary, Experience, Rating).", "hint": "Use fig, axes = plt.subplots(2,2) with individual kdeplot calls"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does KDE stand for?", "options": ["Key Data Evaluation", "Kernel Density Estimate", "Key Distribution Engine", "Kernel Distribution Error"], "correctAnswer": 1},
+        {"question": "What stat value makes histogram and KDE comparable on the Y axis?", "options": ["count", "frequency", "density", "percent"], "correctAnswer": 2},
+        {"question": "What does bw_adjust control in kdeplot?", "options": ["Bar width", "Bandwidth (smoothness) of the KDE", "Y axis range", "Color intensity"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "What is the mathematical formula behind KDE?",
+        "When would you use KDE over a histogram?",
+        "How do you choose the bandwidth for a KDE estimate?"
+      ]
+    },
+    {
+      "id": "boxplot",
+      "title": "Box Plot & Violin Plot",
+      "overview": "sns.boxplot() and sns.violinplot() display statistical distributions across categories with Seaborn's automatic styling.",
+      "beginnerTheory": "Seaborn's boxplot adds color grouping (hue) and automatic category ordering. Violin plots add the full distribution shape (KDE) as a symmetrical hull around the box plot — showing where data concentrates, not just its quartiles.",
+      "advancedTheory": "Split violin plots (split=True with hue) show two distributions back to back in the same violin space — excellent for side-by-side comparison. inner='stick' shows individual data points within violins. Use stripplot or swarmplot on top of violins to show both distribution and individual points.",
+      "whyItExists": "While box plots show 5 statistics, violin plots show the full shape of the distribution — critical when data is multimodal or has interesting concentrations that a box plot hides.",
+      "realWorldExample": "Music streaming platforms use violin plots to compare listening time distributions across different music genres and demographics.",
+      "businessExample": "HR analytics uses split violin plots to compare salary distributions by gender within each department — making pay equity analysis visual.",
+      "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport numpy as np\n\nsns.set_theme(style='whitegrid', palette='Set2')\nnp.random.seed(42)\n\ndepts = ['Eng', 'Mktg', 'HR', 'Finance', 'Sales']\nsalaries = {\n    'Department': np.repeat(depts, 40),\n    'Salary': np.concatenate([\n        np.random.normal(108000, 15000, 40),\n        np.random.normal(78000, 10000, 40),\n        np.random.normal(67000, 8000, 40),\n        np.random.normal(99000, 12000, 40),\n        np.random.normal(88000, 18000, 40)\n    ]),\n    'Gender': np.tile(['Male','Female'], 100)\n}\ndf_s = pd.DataFrame(salaries)\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))\n\nsns.boxplot(data=df_s, x='Department', y='Salary', hue='Gender',\n            ax=ax1, palette='Set2', gap=0.1)\nax1.set_title('Salary by Dept & Gender (Box)')\nax1.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\nsns.violinplot(data=df_s, x='Department', y='Salary', hue='Gender',\n               ax=ax2, split=True, inner='quart', palette='Set3')\nax2.set_title('Salary Distribution Split Violin')\nax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "sns.boxplot(..., hue='Gender', gap=0.1)", "explanation": "hue splits bars by Gender. gap adds spacing between box pairs."},
+        {"code": "sns.violinplot(..., split=True, inner='quart')", "explanation": "split=True shows hue groups as two halves of the violin. inner='quart' shows quartile lines inside."},
+        {"code": "inner='stick'", "explanation": "Shows individual data points as vertical lines inside the violin."}
+      ],
+      "commonMistakes": [
+        "Using split=True without exactly 2 hue levels — it errors with 3+",
+        "Violin plots on too few data points (< 20) — the KDE estimate is unreliable",
+        "Not sorting categorical X axis — use order=['cat1','cat2','cat3']"
+      ],
+      "debuggingTips": [
+        "If violins are too thin, your groups have too few points",
+        "Use order=sorted_list to control display order",
+        "Combine with sns.stripplot(ax=ax, ..., dodge=True) to show raw points over violins"
+      ],
+      "practiceExercises": [
+        {"title": "Salary Violin by Department", "description": "Create a violin plot of employee salaries by department from the employees dataset. Show quartile lines inside.", "hint": "Use inner='quart' and the 'Department' column", "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\n\n# df is the employees dataset\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Overlay Box + Strip", "description": "Create a box plot of student marks by grade, then overlay individual data points using sns.stripplot() on the same axes.", "hint": "Call both sns.boxplot() and sns.stripplot() with the same ax="}
+      ],
+      "assessmentQuestions": [
+        {"question": "What extra information does a violin plot show over a box plot?", "options": ["Mean value", "Full distribution shape (KDE)", "Confidence intervals", "Outlier labels"], "correctAnswer": 1},
+        {"question": "What does split=True do in violinplot?", "options": ["Splits data in half", "Shows two hue groups on each side of violin", "Creates two separate plots", "Removes outliers"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "When would you choose a violin plot over a box plot?",
+        "How do you combine a violin plot with individual data points?",
+        "What is the inner parameter in sns.violinplot() and what options does it have?"
+      ]
+    },
+    {
+      "id": "heatmap",
+      "title": "Heatmap & Correlation Matrix",
+      "overview": "sns.heatmap() visualizes matrix data with colors, perfect for correlation matrices, pivot tables, and confusion matrices.",
+      "beginnerTheory": "A heatmap uses color intensity to represent values in a 2D matrix. Each cell's color shows its numerical value. The correlation matrix is the most common use case — it shows pairwise correlations (-1 to +1) between numeric columns in a DataFrame.",
+      "advancedTheory": "Key parameters: annot=True shows values in cells, fmt='.2f' formats the numbers, cmap controls the color scheme, vmin/vmax fix the color scale range, mask lets you hide parts (e.g., upper triangle of symmetric matrix), linewidths adds grid lines between cells.",
+      "whyItExists": "Correlation matrices with 10+ variables are impossible to read as numbers. A heatmap makes high and low correlations immediately visible with a single glance.",
+      "realWorldExample": "Financial analysts use heatmaps to visualize stock return correlations — identifying which assets move together and which diversify a portfolio.",
+      "businessExample": "A data science team uses a heatmap of feature correlations before building a machine learning model to identify and remove redundant features.",
+      "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport numpy as np\n\nsns.set_theme(style='white')\nnp.random.seed(42)\n\n# Create a sample correlation dataset\ndf_c = pd.DataFrame({\n    'Revenue': np.random.randn(100),\n    'Ad Spend': np.random.randn(100),\n    'Customers': np.random.randn(100),\n    'Satisfaction': np.random.randn(100),\n    'Retention': np.random.randn(100)\n})\ndf_c['Revenue'] = df_c['Ad Spend'] * 0.8 + df_c['Revenue'] * 0.2\ndf_c['Retention'] = df_c['Satisfaction'] * 0.7 + df_c['Retention'] * 0.3\n\ncorr = df_c.corr()\nmask = np.triu(np.ones_like(corr, dtype=bool))\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))\n\n# Full heatmap\nsns.heatmap(corr, annot=True, fmt='.2f', cmap='RdYlGn',\n            center=0, square=True, ax=ax1,\n            linewidths=0.5, cbar_kws={'shrink': 0.8})\nax1.set_title('Correlation Matrix (Full)')\n\n# Lower triangle only\nsns.heatmap(corr, mask=mask, annot=True, fmt='.2f', cmap='coolwarm',\n            center=0, square=True, ax=ax2,\n            linewidths=0.5, vmin=-1, vmax=1)\nax2.set_title('Correlation Matrix (Lower Triangle)')\n\nplt.tight_layout()\nplt.show()\n\nprint('Strongest correlation:')\nprint(corr.unstack().sort_values().drop_duplicates().tail(3))",
+      "explanation": [
+        {"code": "corr = df_c.corr()", "explanation": "Computes pairwise Pearson correlations. Returns a symmetric matrix of values from -1 to +1."},
+        {"code": "mask = np.triu(np.ones_like(corr, dtype=bool))", "explanation": "Creates a mask for the upper triangle — sns.heatmap hides cells where mask=True."},
+        {"code": "annot=True, fmt='.2f'", "explanation": "annot=True writes values inside cells; fmt controls number formatting."},
+        {"code": "cmap='RdYlGn', center=0", "explanation": "Red for negative, yellow for zero, green for positive correlations."}
+      ],
+      "commonMistakes": [
+        "Not setting center=0 on correlation heatmaps — colors don't split at zero",
+        "Using heatmap on non-normalized data — vmin/vmax help when scales differ",
+        "Plotting the full symmetric matrix — it's redundant; show only lower triangle"
+      ],
+      "debuggingTips": [
+        "If numbers are too small, increase figsize or use fontsize in annot_kws",
+        "Use fmt='d' for integer values, '.2f' for floats",
+        "If colorbar is off, use vmin=-1, vmax=1 for correlation matrices"
+      ],
+      "practiceExercises": [
+        {"title": "Employee Correlation", "description": "Create a heatmap of the correlation matrix for the numeric columns in the employees dataset (Age, Salary, Experience, Rating).", "hint": "Use df[['Age','Salary','Experience','Rating']].corr()", "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nnum_cols = ['Age', 'Salary', 'Experience', 'Rating']\ncorr = df[num_cols].corr()\n\n# Create heatmap\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Pivot Heatmap", "description": "Create a heatmap of average sales revenue by Month (rows) and Product (columns) from the sales dataset.", "hint": "Use df.pivot_table(values='Revenue', index='Month', columns='Product', aggfunc='mean')"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does annot=True do in sns.heatmap()?", "options": ["Adds annotations on axes", "Writes values inside each cell", "Adds a colorbar", "Colors the border"], "correctAnswer": 1},
+        {"question": "Why use mask=np.triu(...) on a correlation heatmap?", "options": ["For performance", "To hide redundant upper triangle", "To change colors", "To add grid lines"], "correctAnswer": 1},
+        {"question": "What value range does a Pearson correlation matrix have?", "options": ["0 to 1", "-1 to 1", "-100 to 100", "0 to 100"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you interpret a correlation matrix heatmap?",
+        "What is multicollinearity and how do you detect it with a heatmap?",
+        "How do you create a heatmap for a confusion matrix from a ML model?"
+      ]
+    },
+    {
+      "id": "pairplot",
+      "title": "Pair Plot",
+      "overview": "sns.pairplot() creates a grid of scatter plots for all numeric feature pairs — the essential EDA tool for multivariate datasets.",
+      "beginnerTheory": "pairplot generates N x N subplots for a dataset with N numeric columns. The diagonal shows individual distributions (histogram or KDE). Off-diagonal shows scatter plots for each pair of variables. This single call reveals correlations, clusters, and relationships across all variable combinations.",
+      "advancedTheory": "hue= adds color encoding for a categorical variable. diag_kind='kde' uses KDE on the diagonal. plot_kws and diag_kws pass parameters to the scatter/distribution plots. kind='reg' adds regression lines. PairGrid gives lower-level control over what appears in each panel position.",
+      "whyItExists": "Exploring every pair of variables manually with separate scatter plots would require N*(N-1)/2 plots. pairplot does this automatically in one line, making it the go-to first step in multivariate EDA.",
+      "realWorldExample": "Ecologists use pair plots to explore relationships between animal morphological measurements — beak length, wingspan, weight — across species.",
+      "businessExample": "A marketing data scientist uses pairplot on campaign metrics (impressions, clicks, CTR, conversions, CPA) to spot which inputs drive which outputs.",
+      "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport numpy as np\n\nsns.set_theme(style='whitegrid', palette='Set1')\n\n# Use the employees dataset numeric columns\ndf_p = df[['Age', 'Salary', 'Experience', 'Rating']].copy()\ndf_p['Department'] = df['Department']\n\ng = sns.pairplot(\n    df_p,\n    hue='Department',\n    diag_kind='kde',\n    plot_kws={'alpha': 0.6, 's': 40},\n    corner=True\n)\ng.fig.suptitle('Employee Metrics — Pair Plot', y=1.02, fontsize=14)\nplt.tight_layout()\nplt.show()\n\nprint('Pairplot complete!')",
+      "explanation": [
+        {"code": "sns.pairplot(df, hue='Department', diag_kind='kde')", "explanation": "Creates the full pair plot. hue='Department' colors by department. diag_kind='kde' uses KDE on diagonal."},
+        {"code": "corner=True", "explanation": "Shows only the lower triangle (avoids redundant mirror plots)."},
+        {"code": "plot_kws={'alpha': 0.6, 's': 40}", "explanation": "Passes extra parameters to the scatter plots: transparency and size."}
+      ],
+      "commonMistakes": [
+        "Running pairplot on all columns including non-numeric/ID columns",
+        "Too many categories in hue — only use when <= 5-6 distinct values",
+        "Large datasets (> 1000 rows) make pairplot slow — sample first"
+      ],
+      "debuggingTips": [
+        "If pairplot is slow, sample df: df.sample(500)",
+        "Use vars=['col1','col2','col3'] to select specific columns",
+        "Seaborn pairplot returns a PairGrid object, not standard axes"
+      ],
+      "practiceExercises": [
+        {"title": "Student Pair Plot", "description": "Create a pair plot for the numeric columns in the students dataset (Marks, Attendance). Color by Gender.", "hint": "Use vars=['Marks', 'Attendance'] to select only numeric columns", "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='ticks')\n# df is the students dataset\ng = sns.pairplot(df[['Marks', 'Attendance', 'Gender']], hue='Gender')\nplt.show()\n"}
+      ],
+      "challengeExercises": [
+        {"title": "PairGrid Custom Layout", "description": "Use sns.PairGrid() to create a custom pair grid where the upper triangle shows scatter, lower shows kde, and diagonal shows hist.", "hint": "g = sns.PairGrid(df); g.map_upper(sns.scatterplot); g.map_lower(sns.kdeplot); g.map_diag(sns.histplot)"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does the diagonal in a pairplot show?", "options": ["Correlation coefficients", "Scatter of the variable with itself", "Distribution of each variable", "Nothing"], "correctAnswer": 2},
+        {"question": "What does corner=True do in pairplot?", "options": ["Rounds corners of plots", "Shows only lower triangle", "Adds corner annotations", "Crops the figure"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you use pairplot for feature selection in machine learning?",
+        "What is the difference between pairplot and PairGrid?",
+        "How do you add regression lines to a pairplot?"
+      ]
+    },
+    {
+      "id": "regplot",
+      "title": "Regression Plot",
+      "overview": "sns.regplot() and sns.lmplot() visualize linear relationships with fitted regression lines and confidence intervals.",
+      "beginnerTheory": "regplot draws a scatter plot with a linear regression line. The shaded area around the line is the 95% confidence interval. This immediately shows whether two variables have a linear relationship and how uncertain that relationship is.",
+      "advancedTheory": "lmplot extends regplot with hue and col/row faceting — showing separate regression lines per category. Set order>1 for polynomial regression. Set logistic=True for logistic regression (binary Y). lowess=True fits a non-parametric LOWESS curve. ci=None removes the confidence band.",
+      "whyItExists": "Combining scatter plots with regression lines in one call saves time in EDA and helps communicate linear trends clearly to non-technical audiences.",
+      "realWorldExample": "Economists use regression plots to visualize the relationship between GDP and life expectancy across countries, with separate lines per continent.",
+      "businessExample": "A sales manager uses sns.lmplot to show how advertising spend predicts sales for each product category, with separate regression lines per category.",
+      "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\n\nsns.set_theme(style='whitegrid')\nnp.random.seed(42)\n\n# Create experience vs salary data\ndf_r = df.copy()\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))\n\n# Simple regression\nsns.regplot(data=df_r, x='Experience', y='Salary',\n            ax=ax1, color='steelblue',\n            scatter_kws={'alpha': 0.5, 's': 40},\n            line_kws={'color': 'red', 'lw': 2})\nax1.set_title('Experience vs Salary (Linear Regression)')\nax1.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\n# Residual plot\nsns.residplot(data=df_r, x='Experience', y='Salary',\n              ax=ax2, color='coral',\n              scatter_kws={'alpha': 0.5})\nax2.axhline(0, color='black', lw=1, linestyle='--')\nax2.set_title('Residuals Plot')\nax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\nplt.tight_layout()\nplt.show()\n\ncorr = df_r[['Experience', 'Salary']].corr().iloc[0, 1]\nprint(f'Pearson r: {corr:.3f}')",
+      "explanation": [
+        {"code": "sns.regplot(..., scatter_kws={'alpha': 0.5}, line_kws={'color': 'red'})", "explanation": "scatter_kws passes parameters to scatter points; line_kws styles the regression line."},
+        {"code": "sns.residplot(x, y)", "explanation": "Plots regression residuals — good for checking if linear regression assumptions hold."},
+        {"code": "ax.axhline(0, ...)", "explanation": "Draws a horizontal reference line at y=0 — residuals should scatter randomly around this."}
+      ],
+      "commonMistakes": [
+        "Confusing regplot (Axes-level) with lmplot (Figure-level — can't pass ax=)",
+        "Using regression on non-linear relationships — check residuals",
+        "Ignoring confidence intervals — wide bands mean uncertain relationship"
+      ],
+      "debuggingTips": [
+        "If regression line looks off, check for outliers in your data",
+        "Use robust=True in regplot for outlier-resistant regression",
+        "Use ci=None to remove confidence band when it's too wide to be useful"
+      ],
+      "practiceExercises": [
+        {"title": "Marks vs Attendance Regression", "description": "Create a regression plot showing the relationship between Attendance (X) and Marks (Y) in the students dataset.", "hint": "Use scatter_kws={'alpha': 0.6} to reduce overplotting", "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\n# df is the students dataset\n"}
+      ],
+      "challengeExercises": [
+        {"title": "lmplot by Department", "description": "Use sns.lmplot to show separate regression lines for Experience vs Salary for each department in the employees dataset.", "hint": "sns.lmplot(data=df, x='Experience', y='Salary', hue='Department')"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does the shaded area in sns.regplot() represent?", "options": ["Data range", "95% confidence interval", "Standard deviation", "Outlier zone"], "correctAnswer": 1},
+        {"question": "What is the key difference between regplot and lmplot?", "options": ["regplot uses linear; lmplot uses polynomial", "regplot is Axes-level; lmplot is Figure-level", "lmplot is older API", "regplot can't show hue"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you add a polynomial regression line with Seaborn?",
+        "What does a residual plot tell you about your regression model?",
+        "How do you show separate regression lines for different groups?"
+      ]
+    }
+  ]
+}

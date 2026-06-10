@@ -1,0 +1,445 @@
+{
+  "beginner": {
+    "title": "Beginner Assessment",
+    "level": "beginner",
+    "questions": [
+      {
+        "question": "Which import statement is the standard way to use Matplotlib?",
+        "options": [
+          "import matplotlib",
+          "import matplotlib.pyplot as plt",
+          "from matplotlib import plot",
+          "import plt from matplotlib"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does plt.show() do?",
+        "options": [
+          "Creates a new figure",
+          "Saves the figure to a file",
+          "Renders and displays the current figure",
+          "Clears the canvas"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "question": "Which function creates a scatter plot in Matplotlib?",
+        "options": ["plt.scatter()", "plt.dots()", "plt.points()", "plt.mark()"],
+        "correctAnswer": 0
+      },
+      {
+        "question": "What does figsize=(10, 5) set?",
+        "options": [
+          "Font size",
+          "Figure width 10 inches and height 5 inches",
+          "Subplot count",
+          "Axis range"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does plt.grid(True) do?",
+        "options": [
+          "Creates a table grid",
+          "Enables grid lines on the plot",
+          "Aligns subplots",
+          "Adds border to the figure"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "Which Matplotlib function creates a histogram?",
+        "options": ["plt.histogram()", "plt.hist()", "plt.freq()", "plt.bin()"],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does np.linspace(0, 10, 100) return?",
+        "options": [
+          "Integers from 0 to 100",
+          "100 evenly spaced values between 0 and 10",
+          "10 values from 0 to 100",
+          "A list of 10 zeros"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "Which function adds a color legend to a Matplotlib chart?",
+        "options": ["plt.colorbar()", "plt.legend()", "plt.labels()", "plt.cbar()"],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does plt.tight_layout() do?",
+        "options": [
+          "Makes the chart smaller",
+          "Locks axis limits",
+          "Adjusts subplot spacing to prevent label overlap",
+          "Crops whitespace from saved files"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "question": "In Seaborn, what does sns.set_theme(style='whitegrid') do?",
+        "options": [
+          "Sets data theme",
+          "Applies white background with grid lines globally",
+          "Changes font color to white",
+          "Sets bar chart style only"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does the hue parameter in Seaborn do?",
+        "options": [
+          "Changes plot opacity",
+          "Colors data points by a categorical variable",
+          "Adjusts color brightness",
+          "Sets the axis color"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does json.loads() do?",
+        "options": [
+          "Loads a JSON file",
+          "Parses a JSON string into a Python object",
+          "Validates JSON syntax",
+          "Creates a JSON file"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In a word cloud, what determines word size?",
+        "options": [
+          "Font setting",
+          "Word frequency",
+          "Alphabetical position",
+          "Word length"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What makes Plotly charts different from Matplotlib charts?",
+        "options": [
+          "Plotly is faster",
+          "Plotly charts are interactive (zoom, hover, pan)",
+          "Plotly uses more colors",
+          "Plotly needs JavaScript knowledge"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does plt.xlabel() do?",
+        "options": [
+          "Labels the X data",
+          "Labels the X axis",
+          "Sets the X axis range",
+          "Adds X tick marks"
+        ],
+        "correctAnswer": 1
+      }
+    ]
+  },
+  "intermediate": {
+    "title": "Intermediate Assessment",
+    "level": "intermediate",
+    "questions": [
+      {
+        "question": "How do you create a 2x3 grid of subplots?",
+        "options": [
+          "plt.subplots(2, 3)",
+          "plt.subplot_grid(2, 3)",
+          "plt.figure(2, 3)",
+          "plt.layout(rows=2, cols=3)"
+        ],
+        "correctAnswer": 0
+      },
+      {
+        "question": "What does patch_artist=True do in plt.boxplot()?",
+        "options": [
+          "Adds patches to whiskers",
+          "Fills the boxes with color",
+          "Makes outliers patches",
+          "Creates a 3D effect"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In sns.heatmap(), what does annot=True do?",
+        "options": [
+          "Adds axis annotations",
+          "Writes cell values inside each heatmap cell",
+          "Creates a separate annotation plot",
+          "Generates a color bar"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does pd.json_normalize() do?",
+        "options": [
+          "Validates JSON against a schema",
+          "Flattens nested JSON into a flat DataFrame",
+          "Normalizes numeric values in JSON",
+          "Sorts JSON keys alphabetically"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does kde=True in sns.histplot() add?",
+        "options": [
+          "A key data element",
+          "A K-distance estimator",
+          "A Kernel Density Estimate curve overlay",
+          "A data annotation"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "question": "In plt.annotate(), what does the xy parameter specify?",
+        "options": [
+          "Text box position",
+          "Arrow start point",
+          "The data point being annotated",
+          "Axis coordinates"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "question": "What does fig.suptitle() do vs ax.set_title()?",
+        "options": [
+          "They are identical",
+          "suptitle is for the entire figure; set_title is for a single subplot",
+          "suptitle is deprecated",
+          "set_title creates a separate title figure"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does WordCloud's generate_from_frequencies() accept?",
+        "options": [
+          "A text string",
+          "A list of words",
+          "A dict of {word: frequency}",
+          "A Pandas Series"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "question": "In Plotly, what does hovertemplate do?",
+        "options": [
+          "Sets chart background on hover",
+          "Customizes the tooltip shown when hovering over data",
+          "Triggers animation on hover",
+          "Controls hover speed"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does split=True in sns.violinplot() do?",
+        "options": [
+          "Splits the dataset",
+          "Shows two hue groups on opposite sides of each violin",
+          "Creates two separate violin plots",
+          "Splits outliers from main distribution"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "Which Plotly chart is best for hierarchical proportional data?",
+        "options": ["px.scatter()", "px.bar()", "px.treemap()", "px.line()"],
+        "correctAnswer": 2
+      },
+      {
+        "question": "What does cmap='RdYlGn' do in sns.heatmap()?",
+        "options": [
+          "Random yellow-green colormap",
+          "Red-Yellow-Green diverging colormap",
+          "Raw data to green transformation",
+          "Color map for readings"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does mask=np.triu(...) in sns.heatmap() do?",
+        "options": [
+          "Creates a triangle mask",
+          "Hides the upper triangle cells",
+          "Applies a triangular color gradient",
+          "Selects upper triangle data"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In WordCloud, a mask pixel with value 0 means:",
+        "options": [
+          "Black — no words here",
+          "White — words can be placed here",
+          "Transparent",
+          "Random placement"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does path=['A', 'B', 'C'] in px.treemap() define?",
+        "options": [
+          "A file system path",
+          "Hierarchy: A is root, B is second level, C is leaf",
+          "Animation sequence",
+          "Color gradient path"
+        ],
+        "correctAnswer": 1
+      }
+    ]
+  },
+  "advanced": {
+    "title": "Advanced Assessment",
+    "level": "advanced",
+    "questions": [
+      {
+        "question": "What is the difference between the Matplotlib pyplot API and the OO API?",
+        "options": [
+          "pyplot uses Java; OO uses Python",
+          "pyplot has convenience functions (plt.*); OO uses explicit fig/ax objects for more control",
+          "OO is deprecated",
+          "pyplot is faster"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "How do you apply a Matplotlib style temporarily to one block of code?",
+        "options": [
+          "plt.style.use('style', temp=True)",
+          "with plt.style.context('style'):",
+          "plt.style.set('style')",
+          "plt.rcParams.temp = 'style'"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does plt.FuncFormatter(lambda x, p: f'${x/1000:.0f}K') do?",
+        "options": [
+          "Formats function code as K",
+          "Custom formats axis tick labels (e.g., 95000 → $95K)",
+          "Creates a dollar function",
+          "Sets K as the axis unit"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In Plotly updatemenus, what method updates both trace data and layout?",
+        "options": ["restyle", "relayout", "update", "animate"],
+        "correctAnswer": 2
+      },
+      {
+        "question": "What does bw_adjust < 1 do in sns.kdeplot()?",
+        "options": [
+          "Reduces bandwidth — creates a more detailed, less smooth KDE curve",
+          "Adjusts the bar width",
+          "Increases smoothness",
+          "Changes line style"
+        ],
+        "correctAnswer": 0
+      },
+      {
+        "question": "What does record_path in pd.json_normalize() do?",
+        "options": [
+          "Specifies the file path",
+          "Points to the array field to extract as rows",
+          "Records the normalization process",
+          "Sets the row index"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does fig.update_traces(selector=dict(type='bar')) in Plotly do?",
+        "options": [
+          "Updates all traces",
+          "Selects and updates only bar type traces",
+          "Creates a selector dropdown",
+          "Removes bar traces"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In Matplotlib, what does axhline() vs axvline() draw?",
+        "options": [
+          "Both draw vertical lines",
+          "axhline draws a horizontal line; axvline draws a vertical line",
+          "axhline is for subplots; axvline is for figures",
+          "axhline draws at y=1; axvline draws at x=1"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What causes overplotting in scatter plots and how do you fix it?",
+        "options": [
+          "Too many axes; add more subplots",
+          "Too many overlapping points; use alpha, hexbin, or 2D histograms",
+          "Wrong colormap; use sequential colors",
+          "Missing legend; add plt.legend()"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In sns.pairplot(), what does corner=True do?",
+        "options": [
+          "Rounds plot corners",
+          "Shows only the lower triangle of plots",
+          "Adds corner annotations",
+          "Creates a corner-style layout"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does ImageColorGenerator do in the WordCloud library?",
+        "options": [
+          "Generates random colors",
+          "Colors each word using the color of the image at its position",
+          "Creates a color image from words",
+          "Converts image to grayscale"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does yaxis2=dict(overlaying='y', side='right') in Plotly do?",
+        "options": [
+          "Creates a duplicate Y axis",
+          "Adds a secondary Y axis on the right side overlaid on the same plot",
+          "Moves primary Y axis to right",
+          "Creates a split view"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What does hovermode='x unified' do in Plotly?",
+        "options": [
+          "Shows one tooltip per click",
+          "Shows a combined tooltip for all traces at the same X position",
+          "Unifies all X axes",
+          "Shows hover only on the X axis"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "In plt.subplots(), what does sharex=True do?",
+        "options": [
+          "Shares the X data across subplots",
+          "Links X axis limits across all subplots so zooming affects all",
+          "Exports X axis labels",
+          "Makes X axis shared memory"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "question": "What is branchvalues='total' vs 'remainder' in Plotly treemap?",
+        "options": [
+          "They are the same",
+          "total: parent size = sum of children; remainder: parent has its own separate value",
+          "total uses absolute values; remainder uses percentages",
+          "Different color schemes"
+        ],
+        "correctAnswer": 1
+      }
+    ]
+  }
+}

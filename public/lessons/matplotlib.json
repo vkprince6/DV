@@ -1,0 +1,435 @@
+{
+  "module": "matplotlib",
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction to Matplotlib",
+      "overview": "Matplotlib is Python's most popular plotting library, enabling creation of static, animated, and interactive visualizations.",
+      "beginnerTheory": "Matplotlib is a comprehensive library for creating visualizations in Python. It was created by John Hunter in 2003 and has since become the foundation for most Python visualization. The most commonly used module is pyplot, which provides a MATLAB-like interface. You import it as: import matplotlib.pyplot as plt",
+      "advancedTheory": "Under the hood, Matplotlib uses an object-oriented API with Figure and Axes objects. The pyplot interface is a convenience wrapper. For complex plots, using the OO API directly (fig, ax = plt.subplots()) gives more control. Matplotlib uses a 'backend' system to render figures to different outputs (screen, PNG, PDF, SVG).",
+      "whyItExists": "Before Matplotlib, creating publication-quality charts in Python required external tools. Matplotlib brought MATLAB-style plotting into the Python ecosystem, making scientific visualization accessible without leaving Python.",
+      "realWorldExample": "NASA scientists use Matplotlib to plot telescope data, orbital trajectories, and space mission analytics. Weather forecasters use it to create climate trend charts.",
+      "businessExample": "A retail company uses Matplotlib to generate monthly sales reports as PDF charts that are automatically emailed to stakeholders every morning.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\n# Create sample data\nx = np.linspace(0, 10, 100)\ny = np.sin(x)\n\n# Create figure and plot\nplt.figure(figsize=(10, 5))\nplt.plot(x, y, color='steelblue', linewidth=2, label='sin(x)')\nplt.title('My First Matplotlib Chart', fontsize=16)\nplt.xlabel('X Axis')\nplt.ylabel('Y Axis')\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.show()\n\nprint('Chart created successfully!')",
+      "explanation": [
+        {"code": "import matplotlib.pyplot as plt", "explanation": "Imports the pyplot module as plt — the standard alias used universally."},
+        {"code": "import numpy as np", "explanation": "Imports NumPy for numerical operations and array creation."},
+        {"code": "x = np.linspace(0, 10, 100)", "explanation": "Creates 100 evenly spaced numbers between 0 and 10."},
+        {"code": "plt.figure(figsize=(10, 5))", "explanation": "Creates a new Figure that is 10 inches wide and 5 inches tall."},
+        {"code": "plt.plot(x, y, ...)", "explanation": "Draws a line connecting (x, y) data points."},
+        {"code": "plt.title(...)", "explanation": "Sets the chart title with optional font size."},
+        {"code": "plt.tight_layout()", "explanation": "Automatically adjusts spacing so labels don't overlap."},
+        {"code": "plt.show()", "explanation": "Renders and displays the figure."}
+      ],
+      "commonMistakes": [
+        "Forgetting plt.show() — the chart won't display",
+        "Not calling plt.figure() before plt.plot() when making multiple figures",
+        "Mixing plt and ax APIs inconsistently"
+      ],
+      "debuggingTips": [
+        "If nothing shows, ensure plt.show() is at the end",
+        "Use print(plt.get_fignums()) to see open figures",
+        "Call plt.clf() to clear current figure if it looks wrong"
+      ],
+      "practiceExercises": [
+        {"title": "Basic Line Plot", "description": "Create a line plot of y = x^2 for x from 0 to 20. Add a title, axis labels, and a grid.", "hint": "Use np.arange(0, 21) for x values", "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.arange(0, 21)\ny = x ** 2\n\n# Your code here\n"},
+        {"title": "Custom Colors", "description": "Plot y = cos(x) with a red dashed line, linewidth=3, and a legend.", "hint": "Use linestyle='--' and color='red'", "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(0, 2*np.pi, 100)\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Multi-line Dashboard", "description": "Plot sin(x), cos(x), and tan(x) (clipped to [-3, 3]) on the same chart with different colors, a legend, and proper axis limits.", "hint": "Use np.clip() for tan(x)"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does import matplotlib.pyplot as plt do?", "options": ["Creates a plot", "Imports the plotting module with alias plt", "Opens a window", "Loads data"], "correctAnswer": 1},
+        {"question": "Which function renders the chart to screen?", "options": ["plt.render()", "plt.draw()", "plt.show()", "plt.display()"], "correctAnswer": 2},
+        {"question": "What does figsize=(10, 5) set?", "options": ["Font size", "Figure width and height in inches", "Axis range", "DPI"], "correctAnswer": 1},
+        {"question": "What does plt.grid(True) do?", "options": ["Creates a new grid layout", "Enables grid lines on the plot", "Arranges subplots", "Draws a border"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "What is the difference between the pyplot API and the object-oriented Matplotlib API?",
+        "How would you save a Matplotlib figure as a high-resolution PNG?",
+        "Explain the Figure and Axes hierarchy in Matplotlib.",
+        "How do you create a figure with multiple subplots?"
+      ]
+    },
+    {
+      "id": "scatter",
+      "title": "Scatter Plot",
+      "overview": "Scatter plots reveal relationships and correlations between two numeric variables by displaying individual data points.",
+      "beginnerTheory": "A scatter plot uses dots to represent values for two different variables — one on the X axis and one on the Y axis. The pattern of dots reveals whether there's a positive correlation, negative correlation, or no correlation between the variables.",
+      "advancedTheory": "Advanced scatter plots use a third variable to encode dot size (bubble chart) or color (hue encoding). The 's' parameter controls marker size, 'c' controls color, and 'alpha' controls transparency. For large datasets, use hexbin or 2D histogram plots instead to avoid overplotting.",
+      "whyItExists": "Scatter plots are the most fundamental tool for exploratory data analysis (EDA) — they immediately reveal outliers, clusters, and correlations that would be invisible in a table.",
+      "realWorldExample": "Medical researchers use scatter plots to show the relationship between patient age and recovery time, revealing whether older patients take longer to recover.",
+      "businessExample": "A marketing team plots advertising spend (X) vs. sales revenue (Y) across 100 campaigns to see if higher ad spend reliably produces more revenue.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\nn = 100\n\n# Generate correlated data\nx = np.random.randn(n) * 10 + 50\ny = x * 1.5 + np.random.randn(n) * 8 + 10\ncolors = np.random.rand(n)\nsizes = np.random.randint(50, 300, n)\n\nplt.figure(figsize=(9, 6))\nscatter = plt.scatter(x, y, c=colors, s=sizes, alpha=0.7, cmap='viridis')\nplt.colorbar(scatter, label='Intensity')\nplt.title('Scatter Plot — Correlation Example', fontsize=15)\nplt.xlabel('Variable X')\nplt.ylabel('Variable Y')\nplt.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.show()\n\ncorr = np.corrcoef(x, y)[0, 1]\nprint(f'Correlation coefficient: {corr:.3f}')",
+      "explanation": [
+        {"code": "plt.scatter(x, y, c=colors, s=sizes, ...)", "explanation": "Draws scatter plot. c= sets point colors, s= sets point sizes per data point."},
+        {"code": "cmap='viridis'", "explanation": "Applies the viridis colormap — maps numeric values to a color gradient."},
+        {"code": "alpha=0.7", "explanation": "Sets 70% opacity so overlapping points are visible through each other."},
+        {"code": "plt.colorbar(scatter, label='...')", "explanation": "Adds a color scale bar that explains what the color gradient represents."}
+      ],
+      "commonMistakes": [
+        "Passing lists of different lengths for x and y",
+        "Forgetting alpha when plotting many overlapping points",
+        "Using scatter for time series — use plot() instead"
+      ],
+      "debuggingTips": [
+        "If points are invisible, check alpha value is > 0",
+        "If colorbar errors, make sure to store the scatter return value",
+        "Use plt.axis('equal') for spatial scatter plots"
+      ],
+      "practiceExercises": [
+        {"title": "Marks vs Attendance", "description": "Using the students dataset, create a scatter plot of Attendance (X) vs Marks (Y). Color points by gender.", "hint": "Use df.plot.scatter() or filter by Gender", "starterCode": "import matplotlib.pyplot as plt\nimport pandas as pd\n\n# df is already loaded as the students dataset\nprint(df.head())\n\n# Create scatter plot\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Bubble Chart", "description": "Create a bubble chart where x=Attendance, y=Marks, bubble size represents something meaningful from the students dataset.", "hint": "Normalize the size values to avoid too-large bubbles"}
+      ],
+      "assessmentQuestions": [
+        {"question": "When should you use a scatter plot?", "options": ["To show parts of a whole", "To compare categories", "To show correlation between two numeric variables", "To show distribution"], "correctAnswer": 2},
+        {"question": "What does the 's' parameter in plt.scatter() control?", "options": ["Shape", "Size of markers", "Style", "Speed"], "correctAnswer": 1},
+        {"question": "What does alpha=0.5 mean in scatter?", "options": ["Half the data points shown", "50% transparency", "Color intensity", "Size multiplier"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you handle overplotting in scatter plots with millions of data points?",
+        "What is the difference between plt.scatter() and plt.plot('o')?",
+        "How do you add a trend line to a scatter plot?"
+      ]
+    },
+    {
+      "id": "histogram",
+      "title": "Histogram",
+      "overview": "Histograms show the frequency distribution of a continuous variable by grouping data into bins.",
+      "beginnerTheory": "A histogram divides the data range into equal-width intervals called 'bins' and counts how many data points fall into each bin. The height of each bar represents the frequency (count). Unlike bar charts, the bars in a histogram touch each other because they represent a continuous range.",
+      "advancedTheory": "Key parameters: bins controls the number/width of intervals; density=True converts to probability density (area = 1); histtype='step' creates an unfilled outline; edgecolor adds borders. For overlapping distributions, use alpha and stacked=True. The choice of bin count significantly affects what patterns are visible — use Sturges' rule or Freedman-Diaconis as guides.",
+      "whyItExists": "Histograms are the primary tool for understanding data distribution — whether it's normal, skewed, bimodal, or has outliers. This informs what statistical tests are appropriate.",
+      "realWorldExample": "Quality control engineers use histograms to check if product weights follow a normal distribution within tolerance limits.",
+      "businessExample": "An e-commerce company histograms customer order values to identify the most common price points and optimize their product pricing strategy.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\ndata1 = np.random.normal(70, 15, 300)  # Mean 70, std 15\ndata2 = np.random.normal(85, 10, 200)  # Mean 85, std 10\n\nfig, axes = plt.subplots(1, 2, figsize=(12, 5))\n\n# Basic histogram\naxes[0].hist(data1, bins=20, color='steelblue', edgecolor='white', alpha=0.8)\naxes[0].set_title('Student Marks Distribution')\naxes[0].set_xlabel('Marks')\naxes[0].set_ylabel('Frequency')\naxes[0].grid(True, alpha=0.3)\n\n# Overlapping histograms\naxes[1].hist(data1, bins=25, alpha=0.6, color='blue', label='Class A', edgecolor='white')\naxes[1].hist(data2, bins=25, alpha=0.6, color='orange', label='Class B', edgecolor='white')\naxes[1].set_title('Class A vs Class B')\naxes[1].legend()\naxes[1].grid(True, alpha=0.3)\n\nplt.tight_layout()\nplt.show()\n\nprint(f'Mean: {data1.mean():.1f}, Std: {data1.std():.1f}')",
+      "explanation": [
+        {"code": "plt.hist(data, bins=20, ...)", "explanation": "Creates a histogram. bins=20 creates 20 equal-width intervals. Returns (counts, bins, patches)."},
+        {"code": "edgecolor='white'", "explanation": "Adds white borders between bars, making them visually distinct."},
+        {"code": "alpha=0.6", "explanation": "60% opacity — allows two overlapping histograms to both be visible."},
+        {"code": "fig, axes = plt.subplots(1, 2, ...)", "explanation": "Creates a figure with 2 subplots side by side (1 row, 2 columns)."}
+      ],
+      "commonMistakes": [
+        "Using too few bins — hides important detail",
+        "Using too many bins — shows noise instead of pattern",
+        "Confusing histogram with bar chart (histogram is for continuous data)"
+      ],
+      "debuggingTips": [
+        "Start with bins=20 and adjust based on what you see",
+        "Use plt.hist(..., density=True) to compare datasets of different sizes",
+        "Add a vertical line for mean: plt.axvline(data.mean(), color='red')"
+      ],
+      "practiceExercises": [
+        {"title": "Marks Distribution", "description": "Plot the distribution of student marks from the dataset. Try 10, 20, and 30 bins. Add a vertical line at the mean.", "hint": "Use plt.axvline(df['Marks'].mean(), color='red', linestyle='--')", "starterCode": "import matplotlib.pyplot as plt\n\n# df is loaded — use df['Marks']\nprint(df['Marks'].describe())\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Multi-group Distribution", "description": "Plot overlapping histograms for male vs female student marks. Add mean lines for each group.", "hint": "Filter df by Gender column"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does the bins parameter in plt.hist() control?", "options": ["Bar width", "Number of intervals", "Color saturation", "Y-axis scale"], "correctAnswer": 1},
+        {"question": "What makes histograms different from bar charts?", "options": ["Color", "Bars touch each other (continuous data)", "They use lines", "They have legends"], "correctAnswer": 1},
+        {"question": "What does density=True do in plt.hist()?", "options": ["Changes bar density", "Converts y-axis to probability density", "Adds a KDE curve", "Normalizes colors"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you choose the right number of bins for a histogram?",
+        "What's the difference between a histogram and a KDE plot?",
+        "How would you identify outliers using a histogram?"
+      ]
+    },
+    {
+      "id": "bar_plot",
+      "title": "Bar Plot",
+      "overview": "Bar plots compare discrete categories using rectangular bars whose height represents a value.",
+      "beginnerTheory": "Bar charts are the most common chart type for categorical comparisons. Each category gets one bar, and the bar's height represents its value. Use vertical bars (plt.bar) for categories, horizontal bars (plt.barh) when labels are long.",
+      "advancedTheory": "Grouped bar charts compare multiple series across the same categories by placing bars side by side. Stacked bar charts show how categories contribute to a total. Use plt.bar with x offset for grouping: x + width/2 for first group, x - width/2 for second.",
+      "whyItExists": "Bar charts answer 'which category is largest/smallest?' instantly. They're the default choice for any comparison involving discrete groups.",
+      "realWorldExample": "Government agencies use bar charts to compare budget allocations across departments for annual reports.",
+      "businessExample": "A sales manager uses a grouped bar chart to compare Q1 and Q2 revenue for each product category.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\ncategories = ['Electronics', 'Furniture', 'Accessories']\nq1_sales = [280000, 90000, 52000]\nq2_sales = [318000, 120000, 68000]\n\nx = np.arange(len(categories))\nwidth = 0.35\n\nfig, ax = plt.subplots(figsize=(9, 6))\nbars1 = ax.bar(x - width/2, q1_sales, width, label='Q1', color='steelblue', edgecolor='white')\nbars2 = ax.bar(x + width/2, q2_sales, width, label='Q2', color='coral', edgecolor='white')\n\n# Add value labels\nfor bar in bars1:\n    ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 2000,\n            f'${bar.get_height()/1000:.0f}K', ha='center', fontsize=9)\nfor bar in bars2:\n    ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 2000,\n            f'${bar.get_height()/1000:.0f}K', ha='center', fontsize=9)\n\nax.set_xticks(x)\nax.set_xticklabels(categories)\nax.set_title('Q1 vs Q2 Sales by Category', fontsize=15)\nax.set_ylabel('Revenue ($)')\nax.legend()\nax.grid(True, axis='y', alpha=0.3)\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "x = np.arange(len(categories))", "explanation": "Creates numeric positions [0, 1, 2] for the bar groups."},
+        {"code": "ax.bar(x - width/2, q1_sales, width, ...)", "explanation": "Draws Q1 bars shifted left by half the width to make room for Q2 bars."},
+        {"code": "bar.get_height()", "explanation": "Gets the height (value) of a bar — used to position value labels above each bar."},
+        {"code": "ax.set_xticks(x); ax.set_xticklabels(categories)", "explanation": "Replaces numeric tick positions with category names."}
+      ],
+      "commonMistakes": [
+        "Using bar charts for continuous/time data — use line charts instead",
+        "Starting the Y axis above zero — misleads viewers about relative differences",
+        "Too many categories — use horizontal bar chart when > 7 categories"
+      ],
+      "debuggingTips": [
+        "If labels overlap, use rotation=45 in set_xticklabels",
+        "Use plt.barh() for horizontal orientation",
+        "Add plt.ylim(0, max_value * 1.1) to ensure value labels fit"
+      ],
+      "practiceExercises": [
+        {"title": "Department Sales", "description": "Using the employees dataset, create a bar chart showing the average salary per department.", "hint": "Use df.groupby('Department')['Salary'].mean()", "starterCode": "import matplotlib.pyplot as plt\n\n# df is the employees dataset\navg_salary = df.groupby('Department')['Salary'].mean().sort_values(ascending=False)\nprint(avg_salary)\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Stacked Bar Chart", "description": "Create a stacked bar chart showing the count of students by Grade, stacked by Gender.", "hint": "Use df.groupby(['Grade', 'Gender']).size().unstack()"}
+      ],
+      "assessmentQuestions": [
+        {"question": "When should you use a horizontal bar chart (barh)?", "options": ["For time series", "When category labels are long", "For percentage data", "For continuous data"], "correctAnswer": 1},
+        {"question": "Which is best for comparing two groups across categories?", "options": ["Pie chart", "Grouped bar chart", "Histogram", "Scatter plot"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you add value labels on top of bars in Matplotlib?",
+        "What is the difference between grouped and stacked bar charts?",
+        "When would you choose a bar chart over a pie chart?"
+      ]
+    },
+    {
+      "id": "pie_chart",
+      "title": "Pie Chart",
+      "overview": "Pie charts show the proportion of each category as a slice of a circular chart, representing parts of a whole.",
+      "beginnerTheory": "A pie chart divides a circle into slices proportional to each category's share of the total. Use pie charts when you have 3-6 categories and want to emphasize proportions. Avoid them with many categories or when precise comparison matters.",
+      "advancedTheory": "explode parameter lets you pull out specific slices for emphasis. startangle rotates the chart. autopct adds percentage labels. A donut chart is a pie chart with a circle cut out of the center (add a white circle on top). The wedgeprops parameter controls slice styling.",
+      "whyItExists": "Pie charts quickly communicate 'what percentage does X represent?' — especially effective when one slice is dramatically larger or smaller than others.",
+      "realWorldExample": "Market research firms use pie charts to show browser market share or demographic breakdowns in consumer reports.",
+      "businessExample": "A CFO uses a pie chart in a board presentation to show how each department's spending contributes to total company expenses.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\n# Sales by category\nlabels = ['Electronics', 'Furniture', 'Accessories', 'Software', 'Services']\nsizes = [45, 20, 15, 12, 8]\ncolors = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B2']\nexplode = (0.05, 0.05, 0.05, 0.05, 0.05)\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))\n\n# Regular pie chart\nax1.pie(sizes, labels=labels, colors=colors, explode=explode,\n        autopct='%1.1f%%', startangle=140,\n        shadow=True, pctdistance=0.82)\nax1.set_title('Sales by Category (Pie)', fontsize=13)\n\n# Donut chart\nwedge_props = dict(width=0.5, edgecolor='white')\nax2.pie(sizes, labels=labels, colors=colors, explode=explode,\n        autopct='%1.1f%%', startangle=140,\n        wedgeprops=wedge_props, pctdistance=0.75)\nax2.set_title('Sales by Category (Donut)', fontsize=13)\n\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "explode = (0.05, ...)", "explanation": "Separates slices slightly from center for visual clarity."},
+        {"code": "autopct='%1.1f%%'", "explanation": "Adds percentage labels inside each slice, formatted to 1 decimal place."},
+        {"code": "startangle=140", "explanation": "Rotates the chart so the first slice starts at 140 degrees."},
+        {"code": "wedgeprops=dict(width=0.5)", "explanation": "Sets the donut ring width (0=solid pie, 1=thin ring)."}
+      ],
+      "commonMistakes": [
+        "Using pie charts with more than 6 categories",
+        "Using pie when precise comparison is needed — bar charts are better",
+        "Forgetting startangle — default puts largest slice at odd position"
+      ],
+      "debuggingTips": [
+        "If labels overlap, reduce label font size or use legend instead",
+        "Use plt.axis('equal') to ensure circular shape",
+        "For many categories, group small ones into 'Other'"
+      ],
+      "practiceExercises": [
+        {"title": "Grade Distribution", "description": "Create a pie chart showing the distribution of student grades. Explode the 'A+' slice.", "hint": "Use df['Grade'].value_counts()", "starterCode": "import matplotlib.pyplot as plt\n\ngrade_counts = df['Grade'].value_counts()\nprint(grade_counts)\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Donut Chart with Stats", "description": "Create a donut chart of employee departments with the total employee count in the center.", "hint": "Use ax.text(0, 0, str(total), ha='center') after the pie call"}
+      ],
+      "assessmentQuestions": [
+        {"question": "When is a pie chart most appropriate?", "options": ["Many categories", "Showing change over time", "3-6 parts of a whole", "Correlation analysis"], "correctAnswer": 2},
+        {"question": "What does autopct='%1.1f%%' do in plt.pie()?", "options": ["Sets font size", "Adds percentage labels to slices", "Sets color intensity", "Controls explode"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "What are the limitations of pie charts?",
+        "How do you create a donut chart in Matplotlib?",
+        "When would you choose a bar chart over a pie chart?"
+      ]
+    },
+    {
+      "id": "box_plot",
+      "title": "Box Plot",
+      "overview": "Box plots (box-and-whisker plots) display the statistical summary of data — median, quartiles, and outliers — in a compact visual form.",
+      "beginnerTheory": "A box plot shows five key statistics: the minimum, first quartile (Q1), median, third quartile (Q3), and maximum. The box spans from Q1 to Q3 (the interquartile range, IQR). Whiskers extend to the min/max within 1.5*IQR. Points beyond the whiskers are plotted as individual outlier dots.",
+      "advancedTheory": "In Matplotlib, plt.boxplot() returns a dictionary with 'boxes', 'whiskers', 'medians', 'caps', 'fliers' — each can be styled individually. Set notch=True to show a notch around the median for confidence interval visualization. patch_artist=True fills boxes with color. Multiple datasets can be compared side-by-side.",
+      "whyItExists": "Box plots pack five statistical measures into a single compact visualization, making it easy to compare distributions across multiple groups simultaneously.",
+      "realWorldExample": "Pharmaceutical researchers use box plots to compare drug effectiveness across patient age groups in clinical trials.",
+      "businessExample": "HR uses box plots to compare salary distributions across departments, quickly identifying where pay equity issues might exist.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\nengineering = np.random.normal(105000, 15000, 50)\nmarketing = np.random.normal(78000, 10000, 50)\nhr = np.random.normal(67000, 8000, 50)\nfinance = np.random.normal(98000, 12000, 50)\nsales = np.random.normal(88000, 18000, 50)\n\ndata = [engineering, marketing, hr, finance, sales]\nlabels = ['Engineering', 'Marketing', 'HR', 'Finance', 'Sales']\ncolors = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B2']\n\nfig, ax = plt.subplots(figsize=(11, 6))\nbp = ax.boxplot(data, labels=labels, patch_artist=True,\n                notch=False, vert=True, widths=0.5)\n\nfor patch, color in zip(bp['boxes'], colors):\n    patch.set_facecolor(color)\n    patch.set_alpha(0.7)\n\nfor median in bp['medians']:\n    median.set_color('black')\n    median.set_linewidth(2)\n\nax.set_title('Salary Distribution by Department', fontsize=15)\nax.set_ylabel('Annual Salary ($)')\nax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, p: f'${x/1000:.0f}K'))\nax.grid(True, axis='y', alpha=0.3)\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "ax.boxplot(data, patch_artist=True, ...)", "explanation": "Creates box plots. patch_artist=True fills the boxes with color (default is just an outline)."},
+        {"code": "bp['boxes'], bp['medians']", "explanation": "boxplot() returns a dict. Access elements to style them individually."},
+        {"code": "patch.set_facecolor(color)", "explanation": "Sets fill color for each box individually."},
+        {"code": "FuncFormatter(lambda x, p: f'${x/1000:.0f}K')", "explanation": "Formats Y-axis ticks as currency (e.g., $95K) instead of raw numbers."}
+      ],
+      "commonMistakes": [
+        "Confusing the box boundaries — Q1 is bottom, Q3 is top, median is the line in middle",
+        "Not checking for outliers — box plots make them visible for a reason",
+        "Using box plots for small samples (< 10 points) — use strip or jitter plots instead"
+      ],
+      "debuggingTips": [
+        "If boxes look wrong, ensure data is a list of arrays not a 2D array",
+        "Use vert=False for horizontal orientation",
+        "Add swarmplot on top for individual point visibility"
+      ],
+      "practiceExercises": [
+        {"title": "Salary Box Plot", "description": "Create a box plot of employee salaries grouped by department using the employees dataset.", "hint": "Extract each department's salary as a separate list", "starterCode": "import matplotlib.pyplot as plt\n\ndepts = df['Department'].unique()\ndata = [df[df['Department']==d]['Salary'].values for d in depts]\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Marks by Grade", "description": "Create colored box plots comparing the marks distribution for each grade (A+, A, B+, B, C, D, F) in the students dataset.", "hint": "Sort grades in logical order before plotting"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does the line inside the box in a box plot represent?", "options": ["Mean", "Mode", "Median", "Standard Deviation"], "correctAnswer": 2},
+        {"question": "What are the dots beyond the whiskers in a box plot?", "options": ["Noise", "Outliers", "Medians", "Quartiles"], "correctAnswer": 1},
+        {"question": "What does IQR stand for?", "options": ["Interquartile Range", "Inverse Quartile Rate", "Integer Query Range", "Internal Quality Rating"], "correctAnswer": 0}
+      ],
+      "interviewQuestions": [
+        "Explain the five-number summary in a box plot.",
+        "How are outliers defined in a box plot?",
+        "When would you prefer a box plot over a histogram?"
+      ]
+    },
+    {
+      "id": "line_plot",
+      "title": "Line Plot",
+      "overview": "Line plots connect data points with lines, making them ideal for showing trends, time series, and continuous relationships.",
+      "beginnerTheory": "Line plots are best for ordered data — especially time series. The X axis represents time or order, and the Y axis represents the measured value. Multiple lines can be plotted on the same chart using separate plt.plot() calls.",
+      "advancedTheory": "Style parameters: linestyle (solid, dashed, dotted, dashdot), marker (o, s, ^, D), markersize, markerfacecolor. Use fill_between() to shade the area under a line. For many lines, use a loop with a colormap to auto-assign distinct colors.",
+      "whyItExists": "Line plots make trends immediately obvious — you can see if something is rising, falling, cyclical, or volatile at a glance. They're the default chart for time series analysis.",
+      "realWorldExample": "Stock market analysts use multi-line charts to compare price performance of multiple stocks over time.",
+      "businessExample": "A product team plots daily active users over 12 months using a line chart with shaded confidence bands to track growth.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\nmonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']\nnp.random.seed(42)\nproduct_a = np.array([45,52,48,61,58,72,68,75,82,79,88,95])\nproduct_b = np.array([30,35,38,33,42,45,50,48,55,60,58,65])\nproduct_c = np.array([20,22,25,28,24,30,32,35,33,38,40,45])\n\nx = np.arange(len(months))\n\nplt.figure(figsize=(12, 6))\nplt.plot(x, product_a, 'o-', linewidth=2.5, color='#4C72B0', label='Product A', markersize=6)\nplt.plot(x, product_b, 's--', linewidth=2, color='#DD8452', label='Product B', markersize=6)\nplt.plot(x, product_c, '^:', linewidth=2, color='#55A868', label='Product C', markersize=6)\nplt.fill_between(x, product_a, alpha=0.1, color='#4C72B0')\n\nplt.xticks(x, months, fontsize=10)\nplt.title('Monthly Sales by Product (2024)', fontsize=15)\nplt.xlabel('Month')\nplt.ylabel('Sales (Units K)')\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.show()\n\nprint(f'Product A growth: {((product_a[-1]/product_a[0])-1)*100:.1f}%')",
+      "explanation": [
+        {"code": "plt.plot(x, y, 'o-', ...)", "explanation": "'o-' is a format string: 'o' for circle markers, '-' for solid line. Can also use 's--', '^:'"},
+        {"code": "plt.fill_between(x, y, alpha=0.1)", "explanation": "Shades the area between y=0 and the line, creating a visual area chart effect."},
+        {"code": "linewidth=2.5", "explanation": "Sets line thickness in points. Default is 1.5."},
+        {"code": "markersize=6", "explanation": "Sets the size of the marker at each data point."}
+      ],
+      "commonMistakes": [
+        "Using lines for non-ordered categorical data — use bar charts",
+        "Plotting too many lines — 5+ lines on one chart becomes confusing",
+        "Not using plt.xticks() to show proper labels for time periods"
+      ],
+      "debuggingTips": [
+        "If lines don't appear, check x and y are same length",
+        "Use plt.ylim(0, max*1.1) to give headroom above highest value",
+        "Use linestyle='none' if you only want markers"
+      ],
+      "practiceExercises": [
+        {"title": "Monthly Revenue Trend", "description": "Using the sales dataset, plot total monthly revenue as a line chart. Add markers at each data point.", "hint": "Use df.groupby('Month')['Revenue'].sum()", "starterCode": "import matplotlib.pyplot as plt\n\nmonthly = df.groupby('Month')['Revenue'].sum()\nprint(monthly)\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Multi-product Trend", "description": "Plot separate revenue lines for Electronics, Furniture, and Accessories over all months in the sales dataset.", "hint": "Use pivot_table or groupby on both Month and Category"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What type of data is best suited for line plots?", "options": ["Categorical comparisons", "Time series or ordered data", "Proportions", "Distributions"], "correctAnswer": 1},
+        {"question": "What does 'o-' mean in plt.plot(x, y, 'o-')?", "options": ["Orange dashed line", "Circle markers with solid line", "Only markers", "Oval solid line"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "When would you use a line chart vs. a scatter plot for time series?",
+        "How do you add shaded uncertainty bands to a line plot?",
+        "How do you plot a secondary Y axis in Matplotlib?"
+      ]
+    },
+    {
+      "id": "subplots",
+      "title": "Subplots",
+      "overview": "Subplots allow multiple charts to share the same figure, creating dashboards and comparison layouts.",
+      "beginnerTheory": "plt.subplots(rows, cols) creates a grid of axes. Access individual axes with ax[row, col]. This is the primary way to build multi-panel figures that tell a complete story together.",
+      "advancedTheory": "plt.subplot2grid() allows irregular grid layouts — some charts can span multiple columns/rows. plt.GridSpec provides even more control. Use sharex or sharey to synchronize axes across panels. figsize controls total figure dimensions, and hspace/wspace in subplots_adjust controls spacing between panels.",
+      "whyItExists": "Single charts often can't tell the full story. Subplots let you show overview + detail, before + after, or multiple perspectives in one coordinated figure.",
+      "realWorldExample": "Scientific papers use 3x3 or 4x4 subplot grids to show experimental results across multiple conditions simultaneously.",
+      "businessExample": "A business dashboard shows subplots: revenue trend (top-left), category breakdown (top-right), monthly comparison (bottom-left), and KPI summary (bottom-right).",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\nmonths = np.arange(12)\nrevenue = np.random.randint(80000, 200000, 12)\ncategories = ['Electronics', 'Furniture', 'Accessories']\ncat_vals = [48, 28, 24]\nscores = np.random.normal(75, 15, 200)\nproducts = ['Laptop', 'Phone', 'Tablet', 'Monitor', 'Keyboard']\nquantities = [420, 890, 310, 540, 720]\n\nfig, axes = plt.subplots(2, 2, figsize=(13, 9))\nfig.suptitle('Business Analytics Dashboard', fontsize=17, fontweight='bold')\n\n# Top-left: line chart\naxes[0,0].plot(months, revenue, 'o-', color='steelblue', linewidth=2)\naxes[0,0].fill_between(months, revenue, alpha=0.15, color='steelblue')\naxes[0,0].set_title('Monthly Revenue')\naxes[0,0].set_xlabel('Month')\naxes[0,0].set_ylabel('Revenue ($)')\naxes[0,0].grid(True, alpha=0.3)\n\n# Top-right: pie chart\ncolors = ['#4C72B0', '#DD8452', '#55A868']\naxes[0,1].pie(cat_vals, labels=categories, autopct='%1.0f%%',\n              colors=colors, startangle=140)\naxes[0,1].set_title('Revenue by Category')\n\n# Bottom-left: histogram\naxes[1,0].hist(scores, bins=20, color='coral', edgecolor='white', alpha=0.8)\naxes[1,0].set_title('Score Distribution')\naxes[1,0].set_xlabel('Score')\naxes[1,0].grid(True, alpha=0.3)\n\n# Bottom-right: horizontal bar\naxes[1,1].barh(products, quantities, color='mediumpurple', edgecolor='white')\naxes[1,1].set_title('Units Sold by Product')\naxes[1,1].grid(True, axis='x', alpha=0.3)\n\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "fig, axes = plt.subplots(2, 2, figsize=(13, 9))", "explanation": "Creates a 2x2 grid of subplots. axes is a 2D numpy array."},
+        {"code": "fig.suptitle('...', fontsize=17)", "explanation": "Adds a super-title above all subplots — a title for the whole figure."},
+        {"code": "axes[0,0].plot(...)", "explanation": "Access individual subplot at row 0, col 0 using array indexing."},
+        {"code": "plt.tight_layout()", "explanation": "Adjusts spacing between subplots to prevent label overlap."}
+      ],
+      "commonMistakes": [
+        "Forgetting that axes is 2D when nrows>1 and ncols>1",
+        "Using plt.title() instead of ax.set_title() inside subplots",
+        "Not using plt.tight_layout() — titles and labels overlap"
+      ],
+      "debuggingTips": [
+        "For 1D axes (1 row or 1 col), use squeeze=False to always get 2D array",
+        "Use plt.subplots_adjust(hspace=0.4, wspace=0.3) for more spacing control",
+        "Use sharey=True to link Y axes across columns"
+      ],
+      "practiceExercises": [
+        {"title": "2x2 Student Dashboard", "description": "Create a 2x2 subplot dashboard for the students dataset: marks histogram, grade pie chart, gender bar chart, and marks scatter.", "hint": "Use fig, axes = plt.subplots(2, 2, figsize=(12, 9))", "starterCode": "import matplotlib.pyplot as plt\n\nfig, axes = plt.subplots(2, 2, figsize=(12, 9))\nfig.suptitle('Student Analytics Dashboard', fontsize=15)\n\n# axes[0,0] — marks histogram\n# axes[0,1] — grade distribution pie\n# axes[1,0] — gender bar chart\n# axes[1,1] — attendance vs marks scatter\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Irregular Layout", "description": "Create a dashboard where the top row has one wide chart spanning both columns, and the bottom row has two equal charts. Use plt.subplot2grid().", "hint": "ax1 = plt.subplot2grid((2,2), (0,0), colspan=2)"}
+      ],
+      "assessmentQuestions": [
+        {"question": "How do you access the subplot at row 1, column 0 in a 2x2 grid?", "options": ["axes[1][0]", "axes[0][1]", "ax[2][1]", "subplot(1,0)"], "correctAnswer": 0},
+        {"question": "What does fig.suptitle() do?", "options": ["Sets subtitle", "Sets super-title for entire figure", "Replaces axis title", "Adds legend title"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you create a subplot that spans multiple columns?",
+        "What is the difference between tight_layout and constrained_layout?",
+        "How do you share axes between subplots?"
+      ]
+    },
+    {
+      "id": "styling",
+      "title": "Styling & Themes",
+      "overview": "Matplotlib offers built-in styles and extensive customization to create publication-quality, branded visualizations.",
+      "beginnerTheory": "plt.style.use() applies a complete visual theme. Available styles include 'seaborn', 'ggplot', 'dark_background', 'bmh', 'fivethirtyeight'. You can also customize individual elements: figure background, font sizes, colors, and more using rcParams.",
+      "advancedTheory": "plt.rcParams is a global settings dictionary. Modify it to set defaults for the entire session. Use style context managers (with plt.style.context('ggplot'):) to apply styles temporarily. Create custom styles by writing .mplstyle files.",
+      "whyItExists": "Default Matplotlib plots look functional but not beautiful. Styling transforms them into presentation-ready visuals that match brand guidelines or publication requirements.",
+      "realWorldExample": "FiveThirtyEight uses their own Matplotlib style (included in Matplotlib!) for all their data journalism charts.",
+      "businessExample": "A company creates a custom Matplotlib style file with their brand colors, fonts, and logo watermark for all reports.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\n# Preview multiple styles\nstyles = ['default', 'seaborn-v0_8', 'ggplot', 'dark_background', 'bmh']\ndata = np.random.randn(100).cumsum()\n\nfig, axes = plt.subplots(1, len(styles), figsize=(16, 4))\n\nfor ax, style in zip(axes, styles):\n    with plt.style.context(style):\n        ax.plot(data, linewidth=1.5)\n        ax.set_title(style, fontsize=9)\n        ax.set_xticks([])\n\nplt.suptitle('Matplotlib Style Comparison', fontsize=14)\nplt.tight_layout()\nplt.show()\n\nprint('Available styles:', plt.style.available[:10])",
+      "explanation": [
+        {"code": "with plt.style.context(style):", "explanation": "Applies a style temporarily within the context block — doesn't affect the global setting."},
+        {"code": "plt.style.available", "explanation": "Returns a list of all available built-in style names."},
+        {"code": "plt.style.use('seaborn-v0_8')", "explanation": "Applies the seaborn style globally — affects all subsequent plots."}
+      ],
+      "commonMistakes": [
+        "Using old style names like 'seaborn' — use 'seaborn-v0_8' in newer Matplotlib versions",
+        "Calling plt.style.use() inside a loop — it stacks settings unexpectedly",
+        "Forgetting to reset with plt.style.use('default') after testing"
+      ],
+      "debuggingTips": [
+        "Use plt.rcdefaults() to reset all settings to factory defaults",
+        "Check plt.rcParams for current settings",
+        "Test styles with plt.style.context() to avoid global side effects"
+      ],
+      "practiceExercises": [
+        {"title": "Styled Bar Chart", "description": "Create a bar chart of student grades using the 'fivethirtyeight' style. Customize the title font and grid.", "hint": "Use plt.style.use('fivethirtyeight') before plotting", "starterCode": "import matplotlib.pyplot as plt\n\nplt.style.use('fivethirtyeight')\ngrades = df['Grade'].value_counts()\n# Create the bar chart\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Custom Brand Style", "description": "Create a chart using a custom color cycle and fonts by modifying plt.rcParams directly.", "hint": "Use plt.rcParams['axes.prop_cycle'] = plt.cycler(color=[...])"}
+      ],
+      "assessmentQuestions": [
+        {"question": "How do you apply a style temporarily to one plot without affecting others?", "options": ["plt.style.set()", "with plt.style.context(style):", "plt.style.temp()", "plt.rcParams.reset()"], "correctAnswer": 1},
+        {"question": "What command lists all available Matplotlib styles?", "options": ["plt.styles", "plt.style.list()", "plt.style.available", "dir(plt.style)"], "correctAnswer": 2}
+      ],
+      "interviewQuestions": [
+        "How do you create a custom Matplotlib style for your organization?",
+        "What is plt.rcParams and how is it used?",
+        "How do you apply different styles to different subplots in the same figure?"
+      ]
+    },
+    {
+      "id": "annotations",
+      "title": "Annotations & Text",
+      "overview": "Annotations add explanatory text, arrows, and highlights directly on charts to guide the viewer's attention.",
+      "beginnerTheory": "plt.annotate() adds text with an optional arrow pointing to a specific data point. plt.text() adds text at a coordinate without an arrow. Annotations are critical for highlighting outliers, maximum/minimum values, or important events on a timeline.",
+      "advancedTheory": "The arrowprops dict controls arrow style (arrowstyle, color, lw). Use bbox to add a box around annotation text. The xycoords and textcoords parameters allow mixing data coordinates with figure/axes fractions. For mathematical text, use LaTeX syntax: r'$\\sigma = 2.5$'",
+      "whyItExists": "Charts without annotations require viewers to interpret everything themselves. Strategic annotations transform data into a story by explicitly calling out what matters.",
+      "realWorldExample": "A stock market chart annotates specific dates like earnings reports or CEO changes to explain price movements.",
+      "businessExample": "A product launch timeline annotates the exact date of the product launch on a revenue trend chart to show the clear inflection point.",
+      "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\nmonths = np.arange(12)\nrevenue = np.array([45,52,48,61,58,72,78,85,82,90,88,105])\n\nplt.figure(figsize=(12, 6))\nplt.plot(months, revenue, 'o-', linewidth=2.5, color='steelblue', markersize=7)\nplt.fill_between(months, revenue, alpha=0.1, color='steelblue')\n\n# Annotate maximum\nmax_idx = np.argmax(revenue)\nplt.annotate(\n    f'Peak: ${revenue[max_idx]}K',\n    xy=(max_idx, revenue[max_idx]),\n    xytext=(max_idx - 2, revenue[max_idx] + 8),\n    arrowprops=dict(arrowstyle='->', color='red', lw=1.5),\n    fontsize=11, color='red', fontweight='bold',\n    bbox=dict(boxstyle='round,pad=0.3', facecolor='lightyellow', edgecolor='red')\n)\n\n# Add a vertical line for an event\nplt.axvline(x=5, color='orange', linestyle='--', alpha=0.7, label='Product Launch')\nplt.text(5.1, 50, 'Product Launch', color='orange', fontsize=10)\n\nmonth_names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']\nplt.xticks(months, month_names)\nplt.title('Revenue with Annotations', fontsize=15)\nplt.ylabel('Revenue ($K)')\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.show()",
+      "explanation": [
+        {"code": "plt.annotate(..., xy=..., xytext=...)", "explanation": "xy is the point being annotated; xytext is where the text box appears."},
+        {"code": "arrowprops=dict(arrowstyle='->')", "explanation": "Adds an arrow from text to the annotated point. arrowstyle sets shape."},
+        {"code": "bbox=dict(boxstyle='round,pad=0.3', ...)", "explanation": "Adds a styled box (background) around the annotation text."},
+        {"code": "plt.axvline(x=5, ...)", "explanation": "Draws a full-height vertical line at x=5 — for marking events."}
+      ],
+      "commonMistakes": [
+        "Confusing xy and xytext parameters — xy is the data point, xytext is the label position",
+        "Annotations overlapping the data — always move xytext away from xy",
+        "Using plt.text() when you need an arrow — use plt.annotate()"
+      ],
+      "debuggingTips": [
+        "Use plt.annotate(..., xycoords='axes fraction') for positioning relative to chart",
+        "If text overflows figure, use clip_on=False",
+        "Use np.argmax() / np.argmin() to automatically find annotation positions"
+      ],
+      "practiceExercises": [
+        {"title": "Annotate Outliers", "description": "Create a scatter plot of student marks vs attendance. Annotate the highest and lowest scoring students with their names.", "hint": "Use df.idxmax() and df.idxmin() to find the rows", "starterCode": "import matplotlib.pyplot as plt\n\nplt.figure(figsize=(10, 6))\nplt.scatter(df['Attendance'], df['Marks'], alpha=0.7)\n# Find and annotate top scorer\ntop = df.loc[df['Marks'].idxmax()]\n# plt.annotate(...)\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Annotated Timeline", "description": "Create a line chart of monthly sales revenue. Annotate the 3 highest and 1 lowest months with arrows and value labels.", "hint": "Use nlargest(3) and nsmallest(1) on the series"}
+      ],
+      "assessmentQuestions": [
+        {"question": "In plt.annotate(), what does the xy parameter specify?", "options": ["Text position", "Arrow start", "The data point being annotated", "Axis limits"], "correctAnswer": 2},
+        {"question": "What function draws a horizontal line across the entire chart?", "options": ["plt.hline()", "plt.axhline()", "plt.horizontal()", "plt.line(y=)"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you add arrows pointing to data points in Matplotlib?",
+        "How do you annotate a chart using axis fraction coordinates?",
+        "How do you add a vertical line marking a specific date on a time series chart?"
+      ]
+    }
+  ]
+}

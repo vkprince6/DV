@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Visualization Learning Simulator</title>
+  <meta name="description" content="Interactive Python Data Visualization Learning Platform — Matplotlib, Seaborn, Plotly, WordCloud, JSON Visualization with live in-browser execution via Pyodide." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#5b6cf6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://esm.sh">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="app-brand">
+        <svg class="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="brand-name">DataViz Simulator</span>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="progress-container">
+        <span class="progress-label">Progress</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <span class="progress-text" id="progressText">0 / 0</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <select id="datasetSelect" class="dataset-select" title="Active dataset for code examples">
+        <option value="students">📊 Students</option>
+        <option value="sales">💼 Sales</option>
+        <option value="employees">👥 Employees</option>
+      </select>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <button class="nav-item active" data-view="dashboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Libraries</div>
+          <div class="nav-group">
+            <button class="nav-item nav-group-toggle" data-module="matplotlib">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Matplotlib
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-sub-items" id="matplotlib-items"></div>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item nav-group-toggle" data-module="seaborn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              Seaborn
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-sub-items" id="seaborn-items"></div>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item nav-group-toggle" data-module="plotly">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 8 16 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+              Plotly
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-sub-items" id="plotly-items"></div>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item nav-group-toggle" data-module="wordcloud">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              WordCloud
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-sub-items" id="wordcloud-items"></div>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item nav-group-toggle" data-module="json_visualization">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              JSON Visualization
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-sub-items" id="json_visualization-items"></div>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Practice</div>
+          <button class="nav-item" data-view="exercises">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Exercises
+          </button>
+          <button class="nav-item" data-view="assessments">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Assessments
+          </button>
+          <button class="nav-item" data-view="projects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Mini Projects
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <!-- DASHBOARD -->
+      <div class="view active" id="view-dashboard">
+        <div class="dashboard-hero">
+          <div class="hero-content">
+            <h1>Master Python Data Visualization</h1>
+            <p>Learn Matplotlib, Seaborn, Plotly, WordCloud &amp; JSON Viz with live Python execution directly in your browser — powered by Pyodide.</p>
+            <div class="pyodide-status" id="pyodideStatus">
+              <div class="status-dot loading" id="statusDot"></div>
+              <span id="statusText">Loading Python runtime...</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-stats">
+          <div class="stat-card"><div class="stat-num" id="statTopics">62</div><div class="stat-label">Topics</div></div>
+          <div class="stat-card"><div class="stat-num" id="statExercises">120+</div><div class="stat-label">Exercises</div></div>
+          <div class="stat-card"><div class="stat-num" id="statProjects">5</div><div class="stat-label">Projects</div></div>
+          <div class="stat-card"><div class="stat-num" id="statCompleted">0</div><div class="stat-label">Completed</div></div>
+        </div>
+        <div class="modules-grid">
+          <div class="module-card" data-module="matplotlib">
+            <div class="module-icon matplotlib-bg"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="module-info">
+              <h3>Matplotlib</h3>
+              <p>The foundation — 23 chart types from basic plots to advanced subplots and annotations.</p>
+              <div class="module-tags"><span class="tag">23 topics</span><span class="tag">Beginner → Expert</span></div>
+            </div>
+            <div class="module-progress-wrap"><div class="module-prog" id="prog-matplotlib"></div></div>
+          </div>
+          <div class="module-card" data-module="seaborn">
+            <div class="module-icon seaborn-bg"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div class="module-info">
+              <h3>Seaborn</h3>
+              <p>Statistical visualization built on Matplotlib — beautiful charts with minimal code.</p>
+              <div class="module-tags"><span class="tag">14 topics</span><span class="tag">Statistical</span></div>
+            </div>
+            <div class="module-progress-wrap"><div class="module-prog" id="prog-seaborn"></div></div>
+          </div>
+          <div class="module-card" data-module="plotly">
+            <div class="module-icon plotly-bg"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 8 16 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg></div>
+            <div class="module-info">
+              <h3>Plotly</h3>
+              <p>Interactive charts with zoom, hover &amp; pan. Perfect for dashboards and presentations.</p>
+              <div class="module-tags"><span class="tag">10 topics</span><span class="tag">Interactive</span></div>
+            </div>
+            <div class="module-progress-wrap"><div class="module-prog" id="prog-plotly"></div></div>
+          </div>
+          <div class="module-card" data-module="wordcloud">
+            <div class="module-icon wordcloud-bg"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="module-info">
+              <h3>WordCloud</h3>
+              <p>Visualize text frequency data. Analyze customer reviews, surveys, and documents.</p>
+              <div class="module-tags"><span class="tag">7 topics</span><span class="tag">Text Analysis</span></div>
+            </div>
+            <div class="module-progress-wrap"><div class="module-prog" id="prog-wordcloud"></div></div>
+          </div>
+          <div class="module-card" data-module="json_visualization">
+            <div class="module-icon json-bg"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="module-info">
+              <h3>JSON Visualization</h3>
+              <p>Parse, normalize, and visualize complex nested JSON structures with Pandas.</p>
+              <div class="module-tags"><span class="tag">8 topics</span><span class="tag">Data Processing</span></div>
+            </div>
+            <div class="module-progress-wrap"><div class="module-prog" id="prog-json_visualization"></div></div>
+          </div>
+          <div class="module-card clickable" data-view="projects">
+            <div class="module-icon project-bg"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="module-info">
+              <h3>Mini Projects</h3>
+              <p>5 capstone projects: Student Dashboard, Sales Analytics, Employee Analytics, NLP &amp; JSON.</p>
+              <div class="module-tags"><span class="tag">5 projects</span><span class="tag">Real World</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON VIEW -->
+      <div class="view" id="view-lesson">
+        <div class="lesson-layout">
+          <div class="lesson-theory-panel">
+            <div class="theory-tabs">
+              <button class="theory-tab active" data-tab="theory">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Theory
+              </button>
+              <button class="theory-tab" data-tab="exercise">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Exercise
+              </button>
+              <button class="theory-tab" data-tab="assessment">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/></svg>
+                Quiz
+              </button>
+            </div>
+            <div class="theory-panel-content active" id="panel-theory">
+              <div id="theoryContent"><div class="empty-state">Select a topic from the sidebar to begin.</div></div>
+            </div>
+            <div class="theory-panel-content" id="panel-exercise">
+              <div id="exerciseContent"><div class="empty-state">Load a topic to see exercises.</div></div>
+            </div>
+            <div class="theory-panel-content" id="panel-assessment">
+              <div id="assessmentContent"><div class="empty-state">Load a topic to take a quiz.</div></div>
+            </div>
+          </div>
+
+          <div class="lesson-editor-panel">
+            <div class="editor-toolbar">
+              <div class="editor-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Python Editor
+              </div>
+              <div class="editor-actions">
+                <label class="live-toggle" title="Auto-run on code change">
+                  <input type="checkbox" id="liveModeToggle">
+                  <span class="live-toggle-label">⚡ Live</span>
+                </label>
+                <button class="btn-icon" id="btnReset" title="Reset to default code">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+                  Reset
+                </button>
+                <button class="btn-run" id="btnRun">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  Run Code
+                </button>
+              </div>
+            </div>
+            <div class="code-editor-wrap" id="codeEditor"></div>
+
+            <div class="output-section">
+              <div class="output-tabs">
+                <button class="output-tab active" data-output="visualization">📊 Visualization</button>
+                <button class="output-tab" data-output="console">🖥 Console</button>
+                <button class="output-tab" data-output="explanation">💡 Explanation</button>
+              </div>
+              <div class="output-panel active" id="output-visualization">
+                <div class="viz-container" id="vizContainer">
+                  <div class="viz-placeholder">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="3 9 9 9 12 3 15 9 21 9"/><polyline points="3 15 9 15 12 21 15 15 21 15"/></svg>
+                    <p>Run your Python code to see the visualization here</p>
+                    <small>Press <kbd>Ctrl+Enter</kbd> or click Run Code</small>
+                  </div>
+                </div>
+              </div>
+              <div class="output-panel" id="output-console">
+                <div class="console-output" id="consoleOutput"><span class="console-hint">Console output appears here after running code.</span></div>
+              </div>
+              <div class="output-panel" id="output-explanation">
+                <div class="explanation-output" id="explanationOutput"><span class="explanation-hint">Run code to see a line-by-line explanation of your code.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCISES VIEW -->
+      <div class="view" id="view-exercises">
+        <div class="view-header">
+          <h2>Practice Exercises</h2>
+          <p>Hands-on coding challenges across all modules and difficulty levels</p>
+        </div>
+        <div class="filter-bar">
+          <select id="exerciseModuleFilter" class="filter-select">
+            <option value="all">All Modules</option>
+            <option value="matplotlib">Matplotlib</option>
+            <option value="seaborn">Seaborn</option>
+            <option value="plotly">Plotly</option>
+            <option value="wordcloud">WordCloud</option>
+            <option value="json_visualization">JSON Visualization</option>
+          </select>
+          <select id="exerciseLevelFilter" class="filter-select">
+            <option value="all">All Levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="exercises-grid" id="exercisesGrid"></div>
+      </div>
+
+      <!-- ASSESSMENTS VIEW -->
+      <div class="view" id="view-assessments">
+        <div class="view-header">
+          <h2>Assessments</h2>
+          <p>Test your knowledge with theory, coding, and debugging questions</p>
+        </div>
+        <div class="assessments-grid" id="assessmentsGrid"></div>
+      </div>
+
+      <!-- PROJECTS VIEW -->
+      <div class="view" id="view-projects">
+        <div class="view-header">
+          <h2>Mini Projects</h2>
+          <p>Build real-world data visualization projects from scratch</p>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <span>DataViz Simulator &mdash; All Python runs in your browser via <strong>Pyodide</strong></span>
+    <span>Editor powered by <strong>CodeMirror 6</strong></span>
+  </footer>
+
+  <!-- Mobile / small-screen overlay -->
+  <div id="mobileOverlay" class="mobile-overlay" hidden>
+    <div class="mobile-overlay-card">
+      <div class="mobile-overlay-icon">🖥️</div>
+      <h2>Desktop Experience Recommended</h2>
+      <p>DataViz Simulator is optimized for screens 1024 px or wider. The code editor, visualization panel, and lesson content need more room to work well on smaller displays.</p>
+      <button class="btn-mobile-continue" id="mobileOverlayContinue">Continue Anyway</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

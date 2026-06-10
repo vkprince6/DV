@@ -1,0 +1,134 @@
+{
+  "module": "wordcloud",
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction to WordCloud",
+      "overview": "WordCloud visualizes text frequency data — the more frequent a word, the larger it appears in the cloud.",
+      "beginnerTheory": "A word cloud (tag cloud) is a visual representation of text data where the size of each word indicates its frequency or importance. Python's wordcloud library makes this simple: provide text, and it generates a PNG image with words sized by frequency.",
+      "advancedTheory": "WordCloud uses a spiral placement algorithm to pack words. Key parameters: width/height for dimensions, max_words limits total words, stopwords removes common words (the, a, is...), background_color sets the canvas, colormap applies color gradients, max_font_size and min_font_size control font range, mask changes the shape.",
+      "whyItExists": "Analyzing thousands of customer comments, reviews, or survey responses text by text is impossible. WordCloud provides an instant summary of what topics appear most frequently in large text datasets.",
+      "realWorldExample": "Social media analysts use word clouds to visualize the most common topics in thousands of tweets about a product launch or news event.",
+      "businessExample": "A customer success team creates a monthly word cloud from support ticket descriptions to identify the most common issues customers report.",
+      "code": "from wordcloud import WordCloud, STOPWORDS\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Sample business feedback text\ntext = \"\"\"\nData visualization helps teams make better decisions faster.\nInteractive charts and dashboards are essential for business intelligence.\nPython matplotlib seaborn plotly are the most popular visualization libraries.\nData scientists need strong visualization skills for storytelling.\nDashboard analytics business intelligence data driven decisions.\nVisualization tools help stakeholders understand complex patterns.\nPython programming data analysis pandas numpy matplotlib are core skills.\nLearning data science requires practice with real datasets.\nBusiness analytics provides insights for strategic planning.\nCharts graphs plots visualize patterns trends correlations.\n\"\"\"\n\nstopwords = set(STOPWORDS)\nstopwords.update(['the', 'are', 'for', 'with', 'and', 'data', 'help'])\n\nwordcloud = WordCloud(\n    width=900, height=450,\n    background_color='white',\n    colormap='viridis',\n    stopwords=stopwords,\n    max_words=80,\n    min_font_size=10,\n    max_font_size=80,\n    random_state=42\n).generate(text)\n\nplt.figure(figsize=(12, 6))\nplt.imshow(wordcloud, interpolation='bilinear')\nplt.axis('off')\nplt.title('Data Science Topics — Word Cloud', fontsize=16, pad=15)\nplt.tight_layout()\nplt.show()\n\nprint('Top words generated!')",
+      "explanation": [
+        {"code": "from wordcloud import WordCloud, STOPWORDS", "explanation": "Imports WordCloud generator and the built-in English stop words set."},
+        {"code": "stopwords.update(['the', 'are', ...])", "explanation": "Adds domain-specific words to exclude from the cloud."},
+        {"code": "WordCloud(width=900, height=450, colormap='viridis', ...)", "explanation": "Configures the word cloud: dimensions, colors, word count limits."},
+        {"code": ".generate(text)", "explanation": "Processes the text string — counts word frequencies and computes layout."},
+        {"code": "plt.imshow(wordcloud, interpolation='bilinear')", "explanation": "Renders the WordCloud as an image. bilinear interpolation smooths the edges."},
+        {"code": "plt.axis('off')", "explanation": "Hides axis lines and tick marks — word clouds should have a clean look."}
+      ],
+      "commonMistakes": [
+        "Not adding domain stopwords — common filler words overwhelm the cloud",
+        "Using low-resolution dimensions — words look pixelated",
+        "Forgetting plt.axis('off') — axes frames look wrong on image plots"
+      ],
+      "debuggingTips": [
+        "If no words appear, check that the text string is not empty",
+        "If common words dominate, add them to stopwords set",
+        "Use wordcloud.words_ dict to inspect word frequencies"
+      ],
+      "practiceExercises": [
+        {"title": "Department Word Cloud", "description": "Create a word cloud from employee department names and job-related text. Use a custom color palette.", "hint": "Create a text string by repeating each department name by employee count", "starterCode": "from wordcloud import WordCloud\nimport matplotlib.pyplot as plt\n\n# Create text from department names (repeat by count)\ntext = ' '.join(df['Department'].tolist() * 3)\n\n# Generate word cloud\n"},
+        {"title": "Custom Colors", "description": "Generate a word cloud using a custom colormap ('RdYlGn') and set a dark background.", "hint": "Use background_color='black' and colormap='RdYlGn'"}
+      ],
+      "challengeExercises": [
+        {"title": "Frequency Word Cloud", "description": "Create a word cloud from student grade data where each grade is sized by its count in the dataset.", "hint": "Use WordCloud.generate_from_frequencies(freq_dict) with a grade:count dict"}
+      ],
+      "assessmentQuestions": [
+        {"question": "In a word cloud, what determines word size?", "options": ["Alphabetical order", "Word frequency or importance", "Font setting", "Random selection"], "correctAnswer": 1},
+        {"question": "What does STOPWORDS do in the wordcloud library?", "options": ["Stops word generation", "Provides common words to exclude", "Limits word count", "Controls font size"], "correctAnswer": 1},
+        {"question": "What does plt.axis('off') do?", "options": ["Removes the chart", "Hides axis lines and ticks", "Disables interactivity", "Clears the figure"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you create a shaped word cloud (e.g., star shape)?",
+        "What are the limitations of word clouds for data analysis?",
+        "How do you generate a word cloud from word frequencies instead of raw text?"
+      ]
+    },
+    {
+      "id": "shaped_wordcloud",
+      "title": "Shaped & Masked WordCloud",
+      "overview": "Mask images let you constrain the word cloud to any custom shape — logos, silhouettes, or icons.",
+      "beginnerTheory": "A mask is a black-and-white image. White pixels = where words CAN be placed. Black pixels = empty space (the shape's background). The word cloud fills only the white areas, creating a cloud in the shape of the image.",
+      "advancedTheory": "The mask array must have dtype uint8. Use PIL.Image to load and resize masks. White is 0 in the mask convention: mask[pixel==white] = 0 (allowed), mask[pixel==black] = 255 (blocked). ImageColorGenerator reads colors directly from the mask image — making each word the color of the pixel area it covers.",
+      "whyItExists": "Shaped word clouds are highly effective in presentations and reports — a word cloud in a company logo shape or a product silhouette immediately communicates brand identity while showing text data.",
+      "realWorldExample": "Marketing agencies create word clouds shaped like their client's product (e.g., a coffee cup shape for a coffee brand) for social media campaigns.",
+      "businessExample": "An HR report uses a word cloud shaped like a person silhouette to display the most common skills mentioned in employee performance reviews.",
+      "code": "from wordcloud import WordCloud, STOPWORDS, ImageColorGenerator\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Create a circular mask programmatically\ndef make_circle_mask(size=500):\n    x, y = np.ogrid[:size, :size]\n    mask = np.zeros((size, size), dtype=np.uint8)\n    center = size // 2\n    r = size // 2 - 10\n    outside = (x - center)**2 + (y - center)**2 > r**2\n    mask[outside] = 255\n    return mask\n\ncircle_mask = make_circle_mask(500)\n\ntext = \"\"\"\nPython data science visualization matplotlib seaborn plotly\nwordcloud analysis statistics machine learning artificial intelligence\ndashboard business intelligence analytics reporting insights\ndecision making strategy planning growth revenue profit\ncustomer experience product development engineering marketing\n\"\"\"\n\nstopwords = set(STOPWORDS)\n\nwc = WordCloud(\n    width=500, height=500,\n    background_color='white',\n    colormap='plasma',\n    mask=circle_mask,\n    stopwords=stopwords,\n    max_words=60,\n    contour_width=2,\n    contour_color='steelblue',\n    random_state=42\n).generate(text)\n\nplt.figure(figsize=(8, 8))\nplt.imshow(wc, interpolation='bilinear')\nplt.axis('off')\nplt.title('Circular Masked Word Cloud', fontsize=15)\nplt.tight_layout()\nplt.show()\nprint('Shaped word cloud generated!')",
+      "explanation": [
+        {"code": "mask = np.zeros((size, size), dtype=np.uint8)", "explanation": "Creates a blank white mask (0 = white = word placement allowed)."},
+        {"code": "mask[outside] = 255", "explanation": "Sets outside-circle pixels to 255 (black = no words here)."},
+        {"code": "contour_width=2, contour_color='steelblue'", "explanation": "Adds a border outline around the shape's edge."},
+        {"code": "ImageColorGenerator(mask_image)", "explanation": "Creates a color function that gives each word the color of its position in the mask image."}
+      ],
+      "commonMistakes": [
+        "Using a full-color mask image without converting to grayscale/binary",
+        "Mask dtype not being uint8 — WordCloud requires this specific type",
+        "Setting background_color to match the mask background — words disappear"
+      ],
+      "debuggingTips": [
+        "Verify mask with plt.imshow(mask, cmap='gray') before using it",
+        "If words don't fill the shape, make the white area larger",
+        "Use mask.astype(np.uint8) if dtype errors occur"
+      ],
+      "practiceExercises": [
+        {"title": "Square Masked Cloud", "description": "Create a word cloud with a square 'frame' shape (words fill a white square with a black border).", "hint": "Create an all-zero mask and set the center area to 0, border to 255", "starterCode": "from wordcloud import WordCloud\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nsize = 400\nmask = np.full((size, size), 255, dtype=np.uint8)\nmask[50:350, 50:350] = 0  # white center\n\ntext = 'python data science visualization analytics'\n# Generate and display word cloud with this mask\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Color From Image", "description": "Load any image (or create a gradient numpy array), use it as both mask and color source for a word cloud.", "hint": "Use ImageColorGenerator and wc.recolor(color_func=image_colors)"}
+      ],
+      "assessmentQuestions": [
+        {"question": "In a WordCloud mask, what pixel value means 'place words here'?", "options": ["255", "128", "0", "-1"], "correctAnswer": 2},
+        {"question": "What does contour_width in WordCloud do?", "options": ["Sets word border width", "Adds an outline border around the mask shape", "Controls font weight", "Sets image border"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you make a word cloud in the shape of a custom logo?",
+        "What is ImageColorGenerator and when is it useful?",
+        "How do you prevent very long words from dominating the layout?"
+      ]
+    },
+    {
+      "id": "frequency_based",
+      "title": "Frequency-Based WordCloud",
+      "overview": "Generate word clouds from pre-computed frequency dictionaries instead of raw text for precise control.",
+      "beginnerTheory": "Instead of generating frequencies from text, you can provide a dict of {word: frequency} directly using generate_from_frequencies(). This is useful when you already have computed word frequencies (e.g., from Pandas value_counts()) or want to manually control word sizes.",
+      "advancedTheory": "generate_from_frequencies() accepts any numeric values as frequencies — they're normalized internally. This lets you use non-text counts: product names sized by sales, categories sized by customer count, features sized by ML importance scores. Combine with prefer_horizontal (default 0.9) to control word orientation ratio.",
+      "whyItExists": "Raw text processing often needs cleaning, stemming, and normalization before wordcloud. Starting from a frequency dict bypasses text processing and gives precise control over what appears and how large.",
+      "realWorldExample": "An ML engineer creates a feature importance word cloud where each feature name is sized by its Random Forest importance score.",
+      "businessExample": "A product manager visualizes the app feature usage frequency as a word cloud — features with more users appear larger, instantly showing what's most valuable.",
+      "code": "from wordcloud import WordCloud\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\n# Use grade frequencies from students dataset\ngrade_freq = df['Grade'].value_counts().to_dict()\nprint('Grade frequencies:', grade_freq)\n\n# Create word cloud from frequencies\nwc = WordCloud(\n    width=800, height=400,\n    background_color='white',\n    colormap='RdYlGn',\n    max_font_size=150,\n    min_font_size=30,\n    random_state=42,\n    prefer_horizontal=0.8\n).generate_from_frequencies(grade_freq)\n\nplt.figure(figsize=(11, 5))\nplt.imshow(wc, interpolation='bilinear')\nplt.axis('off')\nplt.title('Student Grade Frequency Cloud', fontsize=15)\nplt.tight_layout()\nplt.show()\n\nprint('Largest word = most common grade:', max(grade_freq, key=grade_freq.get))",
+      "explanation": [
+        {"code": "grade_freq = df['Grade'].value_counts().to_dict()", "explanation": "Counts how many students have each grade and converts to a dict for wordcloud."},
+        {"code": ".generate_from_frequencies(freq_dict)", "explanation": "Directly uses the frequency dict instead of counting from raw text."},
+        {"code": "prefer_horizontal=0.8", "explanation": "80% of words placed horizontally, 20% vertically. Default is 0.9."}
+      ],
+      "commonMistakes": [
+        "Mixing generate() and generate_from_frequencies() — they take different inputs",
+        "Passing float frequencies — convert to relative int if needed",
+        "Not updating stopwords when using generate() on structured text"
+      ],
+      "debuggingTips": [
+        "Check freq dict with print(sorted(freq.items(), key=lambda x: x[1], reverse=True)[:10])",
+        "If all words are same size, frequency values may all be equal",
+        "Use max_words to limit display when dict has hundreds of entries"
+      ],
+      "practiceExercises": [
+        {"title": "City Word Cloud", "description": "Create a word cloud from the students dataset where each city is sized by the number of students from that city.", "hint": "Use df['City'].value_counts().to_dict()", "starterCode": "from wordcloud import WordCloud\nimport matplotlib.pyplot as plt\n\ncity_freq = df['City'].value_counts().to_dict()\nprint('Top cities:', dict(list(city_freq.items())[:5]))\n\n# Generate and display\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Department Salary Cloud", "description": "Create a word cloud where department names are sized by average salary, not count.", "hint": "Use df.groupby('Department')['Salary'].mean().to_dict()"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What method generates a word cloud from a pre-computed frequency dict?", "options": ["generate(text)", "from_dict(d)", "generate_from_frequencies(d)", "make_cloud(d)"], "correctAnswer": 2},
+        {"question": "What does value_counts().to_dict() return?", "options": ["A list of unique values", "A dict of {value: count}", "A sorted list", "A frequency DataFrame"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How would you create a word cloud from TF-IDF scores?",
+        "What is the difference between generate() and generate_from_frequencies()?",
+        "How do you ensure specific words always appear in the word cloud?"
+      ]
+    }
+  ]
+}

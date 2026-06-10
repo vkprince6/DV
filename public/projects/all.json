@@ -1,0 +1,127 @@
+[
+  {
+    "title": "Student Performance Dashboard",
+    "subtitle": "End-to-End Educational Analytics",
+    "scenario": "You are a data analyst at a school district. The administration wants a comprehensive visual report on student performance. Using the students dataset (50 students), build a complete 4-panel analytics dashboard that tells the complete story of student performance across cities, grades, and demographics.",
+    "dataset": "Students dataset (50 records): Name, Gender, City, Marks, Attendance, Grade",
+    "requirements": [
+      "Panel 1: Distribution of marks as a histogram with KDE overlay and mean/median lines",
+      "Panel 2: Grade distribution as a donut pie chart with counts",
+      "Panel 3: Average marks by city as a horizontal bar chart (top 10 cities)",
+      "Panel 4: Scatter plot of Attendance vs Marks colored by Gender",
+      "Add a super title, proper labels, and a styled theme",
+      "Calculate and display overall pass rate (Marks >= 60)"
+    ],
+    "solution": "This project requires creating a 2x2 subplot grid. Use Matplotlib with a modern style. The histogram shows data distribution; pie shows composition; bar enables city comparison; scatter reveals the attendance-performance relationship. Key insight: does high attendance predict high marks?",
+    "tags": ["Matplotlib", "Pandas", "Subplots", "EDA"],
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\n\n# Students dataset is loaded as df\nprint(f'Dataset shape: {df.shape}')\nprint(df.head(3))\n\n# ── Setup ──────────────────────────\nplt.style.use('seaborn-v0_8-whitegrid')\nfig, axes = plt.subplots(2, 2, figsize=(14, 10))\nfig.suptitle('Student Performance Dashboard', fontsize=18, fontweight='bold', y=1.02)\n\n# ── Panel 1: Marks Distribution ──────\n# TODO: Plot histogram of df['Marks'] with bins=15\n# Add vertical lines for mean and median\naxes[0, 0].set_title('Marks Distribution')\n\n# ── Panel 2: Grade Distribution ──────\n# TODO: Plot donut pie chart of df['Grade'].value_counts()\naxes[0, 1].set_title('Grade Distribution')\n\n# ── Panel 3: Avg Marks by City ───────\n# TODO: Group by City, get mean Marks, take top 10, plot barh\naxes[1, 0].set_title('Average Marks by City (Top 10)')\n\n# ── Panel 4: Attendance vs Marks ──────\n# TODO: Scatter plot colored by Gender\n# Male: steelblue, Female: coral\naxes[1, 1].set_title('Attendance vs Marks by Gender')\n\nplt.tight_layout()\nplt.show()\n\n# ── Summary Stats ────────────────────\npass_rate = (df['Marks'] >= 60).mean() * 100\nprint(f'Pass rate (Marks >= 60): {pass_rate:.1f}%')\nprint(f'Average marks: {df[\"Marks\"].mean():.1f}')\nprint(f'Top city by avg marks: {df.groupby(\"City\")[\"Marks\"].mean().idxmax()}')",
+    "assessmentCriteria": [
+      "Histogram correctly shows distribution with mean/median lines",
+      "Pie/donut chart shows correct grade proportions",
+      "Bar chart sorted and limited to top 10 cities",
+      "Scatter plot correctly encodes gender with color and legend",
+      "All panels have proper titles and axis labels",
+      "Pass rate is calculated and printed correctly"
+    ]
+  },
+  {
+    "title": "Sales Analytics Report",
+    "subtitle": "Multi-Dimensional Revenue Analysis",
+    "scenario": "You are a business intelligence analyst at a retail company. The sales team needs a quarterly analysis report built from the sales dataset. Your report must visualize revenue trends, category performance, regional distribution, and product rankings to support the Q1 review meeting.",
+    "dataset": "Sales dataset (50 records): Month, Product, Category, Revenue, Quantity, Region",
+    "requirements": [
+      "Panel 1: Monthly total revenue trend line with markers",
+      "Panel 2: Revenue breakdown by Category as stacked bar chart per month",
+      "Panel 3: Regional revenue comparison as a pie chart",
+      "Panel 4: Top 5 products by total revenue as horizontal bar chart",
+      "Use Seaborn theme for styling",
+      "Add revenue annotations showing peak month"
+    ],
+    "solution": "Aggregate data using groupby. For the stacked bar, pivot the data by Month and Category. Monthly trend reveals seasonality. Category stacks show composition changes. Regional pie shows geographic balance. Top products identify your revenue drivers.",
+    "tags": ["Matplotlib", "Seaborn", "Pandas", "Business Analytics"],
+    "starterCode": "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport pandas as pd\nimport numpy as np\n\n# Sales dataset loaded as df\nprint(df.head())\nprint(f'\\nDate range: {df[\"Month\"].unique()}')\n\nsns.set_theme(style='whitegrid', palette='Set2')\nfig, axes = plt.subplots(2, 2, figsize=(14, 10))\nfig.suptitle('Sales Analytics Dashboard — 2024', fontsize=16, fontweight='bold')\n\n# ── Panel 1: Monthly Revenue Trend ──\n# TODO: Group by Month, sum Revenue\n# Plot with line+markers, annotate peak month\nmonthly_rev = df.groupby('Month')['Revenue'].sum().reset_index()\n# ... plotting code ...\naxes[0, 0].set_title('Monthly Revenue Trend')\n\n# ── Panel 2: Category Revenue Stacked ──\n# TODO: Pivot by Month & Category, create stacked bar\ncat_monthly = df.groupby(['Month', 'Category'])['Revenue'].sum().unstack(fill_value=0)\n# ... plotting code ...\naxes[0, 1].set_title('Revenue by Category per Month')\n\n# ── Panel 3: Regional Distribution ──\n# TODO: Group by Region, sum Revenue, pie chart\nregion_rev = df.groupby('Region')['Revenue'].sum()\n# ... plotting code ...\naxes[1, 0].set_title('Revenue by Region')\n\n# ── Panel 4: Top 5 Products ──────────\n# TODO: Group by Product, sum Revenue, top 5, barh\nproduct_rev = df.groupby('Product')['Revenue'].sum().nlargest(5)\n# ... plotting code ...\naxes[1, 1].set_title('Top 5 Products by Revenue')\n\nplt.tight_layout()\nplt.show()\n\n# Stats\nprint(f'\\nBest month: {monthly_rev.loc[monthly_rev[\"Revenue\"].idxmax(), \"Month\"]}')\nprint(f'Total revenue: ${df[\"Revenue\"].sum():,.0f}')",
+    "assessmentCriteria": [
+      "Line chart shows monthly trend with proper month labels",
+      "Stacked bar chart correctly pivots and stacks by Category",
+      "Pie chart shows correct regional proportions with labels",
+      "Horizontal bar chart shows top 5 products sorted correctly",
+      "Peak month is annotated on the trend chart",
+      "Summary statistics printed at the bottom"
+    ]
+  },
+  {
+    "title": "Employee Analytics Platform",
+    "subtitle": "HR Data Insights with Seaborn",
+    "scenario": "As an HR data analyst, you need to build a comprehensive people analytics report for the executive team. Using the employees dataset, create visualizations that reveal compensation insights, department structure, performance patterns, and workforce demographics.",
+    "dataset": "Employees dataset (50 records): Name, Department, Age, Salary, Experience, Rating",
+    "requirements": [
+      "Create a correlation heatmap of all numeric columns",
+      "Build a violin plot comparing salary distributions by department",
+      "Create a scatter plot of Experience vs Salary with department color coding and regression line",
+      "Build a box plot showing Rating distribution by department",
+      "Print statistical summary including pay equity metrics",
+      "Use consistent Seaborn theme throughout"
+    ],
+    "solution": "HR analytics relies on distribution visualization. Violin plots reveal if salaries are normally distributed or skewed per department. The experience-salary scatter with regression identifies how well experience predicts pay. Correlation heatmap reveals which factors are linked.",
+    "tags": ["Seaborn", "Pandas", "Statistics", "HR Analytics"],
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport numpy as np\n\n# Employees dataset loaded as df\nprint(df.describe())\n\nsns.set_theme(style='whitegrid', palette='muted', font_scale=1.1)\nfig = plt.figure(figsize=(16, 12))\nfig.suptitle('Employee Analytics Dashboard', fontsize=18, fontweight='bold')\n\n# ── Panel 1: Correlation Heatmap ─────\nax1 = plt.subplot(2, 2, 1)\nnum_cols = ['Age', 'Salary', 'Experience', 'Rating']\ncorr = df[num_cols].corr()\n# TODO: Create heatmap with mask, annot=True, cmap='coolwarm'\n\n# ── Panel 2: Salary Violin by Dept ───\nax2 = plt.subplot(2, 2, 2)\n# TODO: sns.violinplot with inner='quart', rotate xticks\n\n# ── Panel 3: Experience vs Salary ────\nax3 = plt.subplot(2, 2, 3)\n# TODO: sns.scatterplot with hue='Department', then sns.regplot overlay\n\n# ── Panel 4: Rating by Dept ──────────\nax4 = plt.subplot(2, 2, 4)\n# TODO: sns.boxplot of Rating by Department\n\nplt.tight_layout()\nplt.show()\n\n# Stats\nprint('\\nAvg salary by dept:')\nprint(df.groupby('Department')['Salary'].mean().sort_values(ascending=False).apply(lambda x: f'${x:,.0f}'))\nprint(f'\\nCorrelation (Experience→Salary): {df[[\"Experience\",\"Salary\"]].corr().iloc[0,1]:.3f}')",
+    "assessmentCriteria": [
+      "Heatmap shows lower triangle only with value annotations",
+      "Violin plot correctly shows distribution shape per department",
+      "Scatter plot correctly encodes departments with color and a legend",
+      "Box plot correctly shows rating ranges per department",
+      "Salary statistics correctly aggregated and formatted",
+      "Consistent theme applied across all panels"
+    ]
+  },
+  {
+    "title": "NLP Text Analytics Dashboard",
+    "subtitle": "Customer Feedback Word Cloud Analysis",
+    "scenario": "A product team wants to understand what topics customers mention most in their support tickets. You have a collection of customer feedback text (simulated). Build a text analytics dashboard with word clouds for different feedback categories and visualize the frequency distributions.",
+    "dataset": "Simulated customer feedback text dataset (generated in code)",
+    "requirements": [
+      "Create three word clouds: Positive, Negative, and Neutral feedback",
+      "Display all three in a 1x3 subplot layout",
+      "Use different colormaps for each sentiment",
+      "Create a separate bar chart of top 15 most common words across all feedback",
+      "Use Counter from collections to count word frequencies",
+      "Filter English stop words"
+    ],
+    "solution": "Text analysis starts with tokenization and stop word removal. Counter provides word frequencies. WordCloud visualizes them. Three separate clouds for sentiment categories let you compare what positive vs. negative customers focus on. The frequency bar provides a quantitative view.",
+    "tags": ["WordCloud", "NLP", "Text Analysis", "Matplotlib"],
+    "starterCode": "from wordcloud import WordCloud, STOPWORDS\nimport matplotlib.pyplot as plt\nfrom collections import Counter\nimport re\n\n# Simulated customer feedback\npositive_text = \"\"\"\nExcellent product amazing quality fast delivery outstanding customer service\ngreat value highly recommend perfect packaging wonderful experience love it\nfantastic quality exceeded expectations brilliant design easy to use\nawesome performance reliable durable satisfied impressed delighted\n\"\"\"\n\nnegative_text = \"\"\"\nPoor quality broken arrived damaged slow delivery bad customer service\ndisappointed terrible experience defective product return requested refund\nnever buying again poor packaging awful support not as described issues\ncomplaint problem frustrating waste money broken parts missing\n\"\"\"\n\nneutral_text = \"\"\"\nProduct arrived on time average quality meets expectations\ndecent packaging standard delivery reasonable price\nokay performance average build acceptable quality\nnormal shipping standard product nothing special\n\"\"\"\n\nstopwords = set(STOPWORDS)\nstopwords.update(['the', 'a', 'an', 'is', 'it', 'to', 'as', 'not'])\n\n# ── Word Clouds ────────────────────────\nfig, axes = plt.subplots(1, 3, figsize=(16, 5))\nfig.suptitle('Customer Feedback Word Cloud Analysis', fontsize=14)\n\ncfg = [\n    (positive_text, 'Positive Feedback', 'YlGn', axes[0]),\n    (negative_text, 'Negative Feedback', 'YlOrRd', axes[1]),\n    (neutral_text, 'Neutral Feedback', 'Blues', axes[2]),\n]\n\nfor text, title, cmap, ax in cfg:\n    # TODO: Generate word cloud for each sentiment\n    # Display with imshow and axis('off')\n    ax.set_title(title, fontsize=12)\n\nplt.tight_layout()\nplt.show()\n\n# ── Top Words Bar Chart ───────────────\nall_text = positive_text + negative_text + neutral_text\n# TODO: Tokenize, remove stopwords, count frequencies\n# Plot top 15 words as horizontal bar chart\nprint('Done!')",
+    "assessmentCriteria": [
+      "Three word clouds generated with different colormaps",
+      "Word clouds correctly suppress stop words",
+      "Subplots titled correctly for each sentiment",
+      "Word frequency Counter correctly computed from all text",
+      "Top 15 words bar chart plotted and labeled",
+      "The cloud shapes reflect the content of each sentiment category"
+    ]
+  },
+  {
+    "title": "JSON Data Pipeline & Dashboard",
+    "subtitle": "API Data Ingestion to Visualization",
+    "scenario": "You are a data engineer at a fintech startup. The backend team provides company financial data as nested JSON. Your job is to parse it, normalize it into a clean DataFrame, and build a complete financial dashboard with interactive Plotly charts and static Matplotlib views.",
+    "dataset": "Simulated financial JSON data (provided in starter code)",
+    "requirements": [
+      "Parse the nested JSON structure using json.loads() and pd.json_normalize()",
+      "Create a Plotly dual-axis bar+line chart (revenue bars, profit margin line)",
+      "Create a Matplotlib heatmap of monthly revenue by department",
+      "Build a Plotly treemap of revenue by Quarter → Department → Product",
+      "Print the top performing department and month",
+      "Handle any missing values in the parsed data"
+    ],
+    "solution": "Real-world financial JSON requires multi-level normalization. Plotly dual-axis charts combine bar and line efficiently. The heatmap reveals seasonality patterns. The treemap provides drill-down capability. This represents a complete production-grade data pipeline from ingestion to insight.",
+    "tags": ["JSON", "Plotly", "Matplotlib", "Pandas", "Data Pipeline"],
+    "starterCode": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport plotly.graph_objects as go\nimport plotly.express as px\nimport numpy as np\n\n# ── Simulated Financial JSON API Response ──\nfinancial_json = json.dumps({\n    'company': 'FinTech Corp',\n    'fiscal_year': '2024',\n    'quarters': [\n        {\n            'quarter': 'Q1',\n            'months': ['Jan', 'Feb', 'Mar'],\n            'departments': [\n                {'name': 'SaaS', 'products': [\n                    {'product': 'Enterprise', 'revenue': 250000, 'costs': 80000},\n                    {'product': 'SMB', 'revenue': 120000, 'costs': 45000}\n                ]},\n                {'name': 'Payments', 'products': [\n                    {'product': 'Gateway', 'revenue': 180000, 'costs': 60000}\n                ]}\n            ]\n        },\n        {\n            'quarter': 'Q2',\n            'months': ['Apr', 'May', 'Jun'],\n            'departments': [\n                {'name': 'SaaS', 'products': [\n                    {'product': 'Enterprise', 'revenue': 290000, 'costs': 90000},\n                    {'product': 'SMB', 'revenue': 145000, 'costs': 52000}\n                ]},\n                {'name': 'Payments', 'products': [\n                    {'product': 'Gateway', 'revenue': 215000, 'costs': 68000}\n                ]}\n            ]\n        }\n    ]\n})\n\ndata = json.loads(financial_json)\nprint(f'Company: {data[\"company\"]}')\nprint(f'Fiscal Year: {data[\"fiscal_year\"]}')\n\n# ── Task 1: Normalize Nested JSON ─────\n# Extract quarters → departments → products\nrows = []\nfor quarter in data['quarters']:\n    for dept in quarter['departments']:\n        for product in dept['products']:\n            rows.append({\n                'quarter': quarter['quarter'],\n                'department': dept['name'],\n                'product': product['product'],\n                'revenue': product['revenue'],\n                'costs': product['costs'],\n                'profit': product['revenue'] - product['costs']\n            })\n\ndf_fin = pd.DataFrame(rows)\ndf_fin['margin'] = (df_fin['profit'] / df_fin['revenue'] * 100).round(1)\nprint('\\nFlat DataFrame:')\nprint(df_fin)\n\n# ── Task 2: Plotly Dual-Axis Chart ────\nqtr_summary = df_fin.groupby('quarter').agg({'revenue': 'sum', 'profit': 'sum'}).reset_index()\nqtr_summary['margin'] = (qtr_summary['profit'] / qtr_summary['revenue'] * 100).round(1)\n\n# TODO: Create go.Figure with Bar (revenue) + Scatter (margin) on y2 axis\n# fig = go.Figure()\n# fig.show()\n\n# ── Task 3: Matplotlib Heatmap ────────\npivot = df_fin.pivot_table(values='revenue', index='department', columns='quarter', aggfunc='sum')\nplt.figure(figsize=(8, 4))\n# TODO: plt.imshow or sns.heatmap of pivot with annotations\n\n# ── Task 4: Plotly Treemap ────────────\ndf_fin['all'] = 'All Revenue'\n# TODO: px.treemap with path=['all', 'quarter', 'department', 'product']\n\n# ── Summary Stats ─────────────────────\nprint(f'\\nTop department: {df_fin.groupby(\"department\")[\"revenue\"].sum().idxmax()}')\nprint(f'Best quarter: {df_fin.groupby(\"quarter\")[\"revenue\"].sum().idxmax()}')\nprint(f'Overall margin: {df_fin[\"profit\"].sum() / df_fin[\"revenue\"].sum() * 100:.1f}%')",
+    "assessmentCriteria": [
+      "JSON correctly parsed with all nested levels extracted",
+      "DataFrame contains all required columns including computed profit and margin",
+      "Plotly dual-axis chart shows both bars and line on correct axes",
+      "Matplotlib heatmap shows department x quarter revenue grid",
+      "Plotly treemap shows 4-level hierarchy with drill-down",
+      "All summary statistics correctly computed and printed"
+    ]
+  }
+]

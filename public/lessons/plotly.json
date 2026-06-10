@@ -1,0 +1,174 @@
+{
+  "module": "plotly",
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction to Plotly",
+      "overview": "Plotly creates interactive, web-ready charts with zoom, pan, hover tooltips, and exportability — all from Python.",
+      "beginnerTheory": "Unlike Matplotlib (static images), Plotly generates interactive HTML charts. Hover over any data point to see its exact values. Zoom in/out by dragging or scrolling. Double-click to reset the view. There are two Plotly APIs: plotly.express (px) for quick one-liners, and plotly.graph_objects (go) for full control.",
+      "advancedTheory": "Plotly Express wraps graph_objects for convenience. Under the hood, every Plotly chart is a Figure containing traces (data) and layout (styling). fig.update_traces() and fig.update_layout() allow any customization. fig.to_json() exports to JSON for web embedding, and fig.write_html() saves a standalone interactive HTML file.",
+      "whyItExists": "Modern data consumers expect interactive charts — they want to hover for details, filter data, and zoom into interesting areas. Plotly brings this interactivity to Python without JavaScript knowledge.",
+      "realWorldExample": "Dash (Plotly's web app framework) is used by pharmaceutical companies to build interactive clinical trial dashboards accessible to non-technical decision makers.",
+      "businessExample": "A sales team embeds a Plotly bar chart in their Jupyter notebook reporting pipeline so stakeholders can hover over each bar to see exact revenue figures.",
+      "code": "import plotly.express as px\nimport plotly.graph_objects as go\nimport pandas as pd\nimport numpy as np\n\nnp.random.seed(42)\ndf = pd.DataFrame({\n    'Month': ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],\n    'Revenue': [45000,52000,48000,61000,58000,72000,68000,75000,82000,79000,88000,95000],\n    'Profit': [12000,15000,11000,18000,16000,21000,19000,23000,25000,22000,27000,31000]\n})\n\nfig = go.Figure()\n\nfig.add_trace(go.Bar(x=df['Month'], y=df['Revenue'],\n                     name='Revenue', marker_color='steelblue',\n                     hovertemplate='%{x}<br>Revenue: $%{y:,.0f}<extra></extra>'))\n\nfig.add_trace(go.Scatter(x=df['Month'], y=df['Profit'],\n                         mode='lines+markers',\n                         name='Profit', line=dict(color='coral', width=2.5),\n                         yaxis='y2',\n                         hovertemplate='%{x}<br>Profit: $%{y:,.0f}<extra></extra>'))\n\nfig.update_layout(\n    title='Monthly Revenue & Profit (Interactive)',\n    xaxis_title='Month',\n    yaxis_title='Revenue ($)',\n    yaxis2=dict(title='Profit ($)', overlaying='y', side='right', showgrid=False),\n    legend=dict(x=0, y=1),\n    hovermode='x unified',\n    plot_bgcolor='white',\n    paper_bgcolor='white',\n    height=450\n)\n\nfig.show()\nprint('Hover over bars to see exact values!')",
+      "explanation": [
+        {"code": "fig = go.Figure()", "explanation": "Creates an empty Plotly Figure. Traces (data) and layout are added separately."},
+        {"code": "fig.add_trace(go.Bar(...))", "explanation": "Adds a bar chart trace. Each trace is a complete data series."},
+        {"code": "fig.add_trace(go.Scatter(mode='lines+markers', yaxis='y2'))", "explanation": "Adds a line+marker trace on a secondary Y axis (yaxis='y2')."},
+        {"code": "hovertemplate='%{x}<br>Revenue: $%{y:,.0f}'", "explanation": "Customizes the hover tooltip text. %{x}, %{y} are value placeholders."},
+        {"code": "yaxis2=dict(overlaying='y', side='right')", "explanation": "Creates a second Y axis on the right side, overlaid on the same plot area."},
+        {"code": "hovermode='x unified'", "explanation": "Shows one combined tooltip for all traces at the same X position when hovering."}
+      ],
+      "commonMistakes": [
+        "Calling fig.show() in a non-interactive environment — it won't display without a browser",
+        "Confusing px (high-level) and go (low-level) APIs",
+        "Forgetting to specify yaxis='y2' when adding a secondary axis trace"
+      ],
+      "debuggingTips": [
+        "Use fig.to_json() to inspect the figure data structure",
+        "For non-rendering, try fig.write_html('chart.html') and open in browser",
+        "Use fig.update_traces(selector=dict(type='bar')) to target specific trace types"
+      ],
+      "practiceExercises": [
+        {"title": "Revenue Bar Chart", "description": "Using the sales dataset, create an interactive Plotly bar chart showing total revenue by Product, with custom hover tooltips.", "hint": "Group by Product and sum Revenue, then use px.bar()", "starterCode": "import plotly.express as px\n\n# df is the sales dataset\nproduct_rev = df.groupby('Product')['Revenue'].sum().reset_index()\nfig = px.bar(product_rev, x='Product', y='Revenue', title='Revenue by Product')\nfig.show()\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Dual-Axis Chart", "description": "Create a dual-axis Plotly chart showing monthly Revenue (bar) and Quantity (line) from the sales dataset.", "hint": "Use go.Figure() with two traces and yaxis2"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What makes Plotly charts different from Matplotlib charts?", "options": ["Plotly is faster", "Plotly charts are interactive (zoom, hover, pan)", "Plotly has more chart types", "Plotly uses JavaScript"], "correctAnswer": 1},
+        {"question": "What is the difference between plotly.express and plotly.graph_objects?", "options": ["express is for 2D, graph_objects for 3D", "express is high-level and concise; graph_objects gives full control", "express is newer", "They are the same thing"], "correctAnswer": 1},
+        {"question": "What does hovertemplate do in Plotly?", "options": ["Sets background color", "Customizes the tooltip shown on hover", "Controls axis labels", "Formats the title"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "What is the Plotly Figure architecture (data vs. layout vs. frames)?",
+        "How do you export a Plotly chart as a static PNG?",
+        "What is the difference between hovermode='x' and 'x unified'?"
+      ]
+    },
+    {
+      "id": "scatter_3d",
+      "title": "Scatter & 3D Charts",
+      "overview": "Plotly enables true 3D scatter plots, surface plots, and bubble charts with full rotation and zoom interactivity.",
+      "beginnerTheory": "Plotly's 3D scatter (go.Scatter3d) maps three variables to X, Y, Z axes. You can click and drag to rotate the 3D view. 4D data can be shown by adding a color variable. px.scatter_3d() is the Express one-liner version.",
+      "advancedTheory": "go.Surface creates 3D surface plots from Z matrices — powerful for visualizing mathematical functions or geographical terrain. go.Mesh3d handles irregular 3D meshes. Camera position can be fixed with fig.update_layout(scene_camera=...) for consistent viewing angles in presentations.",
+      "whyItExists": "Some data genuinely needs 3D visualization — spatial analysis, chemistry molecular structures, physics simulations. Plotly's interactive 3D beats static matplotlib 3D by allowing free rotation.",
+      "realWorldExample": "Robotics engineers use 3D scatter plots to visualize sensor point clouds from LiDAR systems — showing the 3D structure of scanned environments.",
+      "businessExample": "A real estate company uses a 3D scatter plot of (location_lat, location_lon, price) to visualize how property prices vary across a city.",
+      "code": "import plotly.express as px\nimport plotly.graph_objects as go\nimport numpy as np\nimport pandas as pd\n\nnp.random.seed(42)\n\n# 3D scatter from employees\nfig = px.scatter_3d(\n    df,\n    x='Age', y='Experience', z='Salary',\n    color='Department',\n    size='Rating',\n    hover_name='Name',\n    title='Employee: Age vs Experience vs Salary',\n    labels={'Salary': 'Annual Salary ($)'},\n    opacity=0.8,\n    height=550\n)\n\nfig.update_traces(marker=dict(line=dict(width=0.5, color='white')))\nfig.update_layout(\n    scene=dict(\n        xaxis_title='Age',\n        yaxis_title='Experience (yrs)',\n        zaxis_title='Salary ($)'\n    )\n)\n\nfig.show()\nprint('Drag to rotate the 3D view!')",
+      "explanation": [
+        {"code": "px.scatter_3d(df, x='Age', y='Experience', z='Salary', color='Department', size='Rating')", "explanation": "5D visualization: x/y/z for position, color for category, size for a 5th numeric variable."},
+        {"code": "hover_name='Name'", "explanation": "The value of the 'Name' column appears at the top of the hover tooltip."},
+        {"code": "fig.update_layout(scene=dict(xaxis_title=...))", "explanation": "scene controls the 3D axis titles, background, and camera in 3D layouts."}
+      ],
+      "commonMistakes": [
+        "Using 3D when 2D with color would be clearer — 3D adds cognitive load",
+        "Not setting opacity — overlapping 3D points are impossible to see",
+        "Forgetting that 3D charts don't export cleanly to static images"
+      ],
+      "debuggingTips": [
+        "Use opacity=0.7 to see depth in dense 3D scatters",
+        "Use camera_eye dict to set a specific initial view angle",
+        "Convert 3D to 2D with hue for cleaner presentations"
+      ],
+      "practiceExercises": [
+        {"title": "3D Employee Chart", "description": "Create a 3D scatter plot of employees using Age, Salary, and Experience. Color by Department.", "hint": "Use px.scatter_3d with the employees dataset", "starterCode": "import plotly.express as px\n\n# df is the employees dataset\nfig = px.scatter_3d(df, x='Age', y='Experience', z='Salary',\n                    color='Department', title='Employee 3D')\nfig.show()\n"}
+      ],
+      "challengeExercises": [
+        {"title": "3D Surface Plot", "description": "Create a 3D surface plot of a mathematical function like z = sin(sqrt(x^2+y^2)) using go.Surface().", "hint": "Create a meshgrid with np.meshgrid and compute z values"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What Plotly function creates a 3D scatter plot with Express?", "options": ["px.scatter3d()", "px.scatter_3d()", "go.Scatter3d()", "px.plot3d()"], "correctAnswer": 1},
+        {"question": "What parameter in 3D scatter controls point size by a variable?", "options": ["marker_size", "s", "size", "radius"], "correctAnswer": 2}
+      ],
+      "interviewQuestions": [
+        "When is a 3D scatter plot more appropriate than a 2D scatter with color?",
+        "How do you create a surface plot in Plotly?",
+        "How do you fix the camera angle for a 3D Plotly chart in a presentation?"
+      ]
+    },
+    {
+      "id": "interactive_controls",
+      "title": "Interactive Controls & Dropdowns",
+      "overview": "Plotly supports interactive dropdown menus, sliders, and buttons that let users filter and explore data without code.",
+      "beginnerTheory": "Plotly's updatemenus feature adds dropdown menus and button groups to charts. A slider widget lets users step through time periods or parameter values. These controls update the visible traces or layout without requiring a server — everything runs client-side in the browser.",
+      "advancedTheory": "Each button in updatemenus has an args parameter — a list of [trace_updates, layout_updates] applied when clicked. method='update' updates both traces and layout; method='restyle' updates only data; method='relayout' updates only layout. Sliders use steps with the same args structure.",
+      "whyItExists": "Interactive controls let non-technical users explore data by themselves — filtering by category, changing time windows, or switching chart types — without needing to run Python code.",
+      "realWorldExample": "A public health dashboard uses Plotly sliders to let users explore COVID case trends across different date ranges.",
+      "businessExample": "A sales dashboard uses Plotly dropdown menus to switch between different metrics (Revenue, Profit, Units) on the same chart axis.",
+      "code": "import plotly.graph_objects as go\nimport pandas as pd\nimport numpy as np\n\n# Revenue by product over months\nproducts = df['Product'].unique()\nmonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']\n\nfig = go.Figure()\n\nfor product in products:\n    sub = df[df['Product'] == product].sort_index()\n    fig.add_trace(go.Scatter(\n        x=sub['Month'], y=sub['Revenue'],\n        name=product, mode='lines+markers',\n        visible=True\n    ))\n\n# Add dropdown to show each product individually\nbuttons = []\nfor i, product in enumerate(products):\n    visibility = [j == i for j in range(len(products))]\n    buttons.append(dict(\n        label=product,\n        method='update',\n        args=[{'visible': visibility},\n              {'title': f'{product} Monthly Revenue'}]\n    ))\n\nbuttons.insert(0, dict(\n    label='All Products',\n    method='update',\n    args=[{'visible': [True] * len(products)},\n          {'title': 'All Products Revenue'}]\n))\n\nfig.update_layout(\n    title='Revenue by Product (Use Dropdown)',\n    updatemenus=[dict(\n        buttons=buttons,\n        direction='down',\n        x=0.15, y=1.15,\n        showactive=True\n    )],\n    xaxis_title='Month',\n    yaxis_title='Revenue ($)',\n    hovermode='x unified',\n    height=500\n)\nfig.show()\nprint('Use the dropdown to filter by product!')",
+      "explanation": [
+        {"code": "visible=True / visibility = [j == i for j in range(n)]", "explanation": "Controls which traces are shown. True=visible, False=hidden for each trace."},
+        {"code": "dict(label=product, method='update', args=[...])", "explanation": "Each button: label shown in dropdown, method of update, args=[trace_changes, layout_changes]."},
+        {"code": "updatemenus=[dict(buttons=buttons, direction='down')]", "explanation": "Adds the dropdown to the chart layout. direction='down' creates a dropdown, 'left' creates a button row."}
+      ],
+      "commonMistakes": [
+        "Mismatching the length of visibility list with number of traces",
+        "Using method='restyle' when you also need to update the title",
+        "Forgetting to insert the 'All' button before product-specific buttons"
+      ],
+      "debuggingTips": [
+        "Print len(fig.data) to confirm the number of traces",
+        "Use showactive=True so the selected button is highlighted",
+        "Test each button's args manually with fig.update_traces() first"
+      ],
+      "practiceExercises": [
+        {"title": "Category Filter Dropdown", "description": "Create a Plotly bar chart of revenue by month. Add a dropdown to filter by Region (North/South/East/West).", "hint": "Add separate traces per region, toggle visibility with dropdown", "starterCode": "import plotly.graph_objects as go\n\nregions = df['Region'].unique()\nfig = go.Figure()\n\n# Add one trace per region\nfor region in regions:\n    sub = df[df['Region'] == region].groupby('Month')['Revenue'].sum().reset_index()\n    fig.add_trace(go.Bar(x=sub['Month'], y=sub['Revenue'], name=region))\n\n# Add dropdown buttons\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Animated Timeline", "description": "Create a Plotly animated bar chart of top-5 products by revenue that 'races' through months using animation_frame='Month'.", "hint": "Use px.bar with animation_frame='Month' and use month-by-month aggregated data"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What method value updates both traces and layout in Plotly buttons?", "options": ["restyle", "relayout", "update", "animate"], "correctAnswer": 2},
+        {"question": "What does the visible parameter list control in trace update args?", "options": ["Opacity per trace", "Which traces are shown or hidden", "Trace colors", "Data point count"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you add a slider to animate a Plotly chart across time?",
+        "What is the difference between restyle, relayout, and update methods?",
+        "How do you implement click-to-highlight in Plotly?"
+      ]
+    },
+    {
+      "id": "treemap_sunburst",
+      "title": "Treemap & Sunburst",
+      "overview": "Treemaps and sunbursts visualize hierarchical data as nested rectangles or radial segments, sized by value.",
+      "beginnerTheory": "Treemaps divide a rectangle into sub-rectangles, each sized proportionally to its value. Sunbursts are the radial equivalent. Both are excellent for showing 'what proportion does X contribute within Y?' across multiple levels of hierarchy.",
+      "advancedTheory": "Both accept path= for a hierarchy column list or ids/parents/values for explicit parent-child relationships. branchvalues='total' includes parent size as sum of children. branchvalues='remainder' makes parents stand alone. The textinfo and hovertemplate control what's displayed in each cell.",
+      "whyItExists": "When you have hierarchical data (company > department > team > person), treemaps show the relative size at every level simultaneously — something impossible with regular bar charts.",
+      "realWorldExample": "Tech companies use treemaps to visualize code base file sizes by module, directory, and file to identify where refactoring effort should focus.",
+      "businessExample": "A retailer uses a sunburst to show: Total Revenue → Category → Product, so stakeholders see which products within each category drive the most revenue.",
+      "code": "import plotly.express as px\nimport pandas as pd\n\n# Aggregate sales by category and product\nagg = df.groupby(['Category', 'Product'])['Revenue'].sum().reset_index()\nagg['Total'] = 'All Sales'\n\nfig_tree = px.treemap(\n    agg,\n    path=['Total', 'Category', 'Product'],\n    values='Revenue',\n    color='Revenue',\n    color_continuous_scale='Blues',\n    title='Revenue Treemap: Category → Product',\n    hover_data={'Revenue': ':$,.0f'}\n)\nfig_tree.update_traces(textinfo='label+percent parent')\nfig_tree.update_layout(height=480)\nfig_tree.show()\nprint('Click on a category to drill down!')",
+      "explanation": [
+        {"code": "path=['Total', 'Category', 'Product']", "explanation": "Defines hierarchy: Total is root, Category is second level, Product is leaf."},
+        {"code": "values='Revenue'", "explanation": "Sizes each rectangle proportionally to the Revenue value."},
+        {"code": "color='Revenue', color_continuous_scale='Blues'", "explanation": "Colors cells by Revenue on a blue gradient scale."},
+        {"code": "textinfo='label+percent parent'", "explanation": "Shows the label and its percentage share of its parent category."}
+      ],
+      "commonMistakes": [
+        "Not adding a root column — the first path level needs a common value for all rows",
+        "Using treemap when hierarchy is deep (5+ levels) — it becomes unreadable",
+        "Forgetting that clicking a cell in treemap drills down interactively"
+      ],
+      "debuggingTips": [
+        "Add agg['Root'] = 'All' and include 'Root' as first path element",
+        "If cells are too small, filter to top N items per level",
+        "Use maxdepth=2 to limit initial display depth"
+      ],
+      "practiceExercises": [
+        {"title": "Employee Sunburst", "description": "Create a sunburst chart showing employee count by Department, then by Department+Gender using the employees dataset.", "hint": "Group by Department and Gender, add a root 'All Employees' column", "starterCode": "import plotly.express as px\nimport pandas as pd\n\nagg = df.groupby(['Department', 'Gender']).size().reset_index(name='Count')\nagg['All'] = 'All Employees'\n\nfig = px.sunburst(agg, path=['All', 'Department', 'Gender'],\n                  values='Count', title='Employee Sunburst')\nfig.show()\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Sales Hierarchy Drill-Down", "description": "Create a treemap with 3 levels: Region → Category → Product, colored by average Revenue. Add drill-down interactivity.", "hint": "Use px.treemap with path=['Region', 'Category', 'Product'] and color='Revenue'"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does the path parameter in px.treemap() define?", "options": ["File path to data", "Hierarchy levels from root to leaf", "Color gradient path", "Animation sequence"], "correctAnswer": 1},
+        {"question": "What does values= do in treemap/sunburst?", "options": ["Sets the color scale", "Determines the size of each segment", "Labels the segments", "Controls depth"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "When would you choose a treemap over a sunburst chart?",
+        "How do you implement drill-down in a Plotly treemap?",
+        "How do you handle negative values in a treemap?"
+      ]
+    }
+  ]
+}

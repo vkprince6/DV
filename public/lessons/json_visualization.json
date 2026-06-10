@@ -1,0 +1,130 @@
+{
+  "module": "json_visualization",
+  "topics": [
+    {
+      "id": "parse_json",
+      "title": "Parsing & Loading JSON",
+      "overview": "Learn to parse JSON strings, load JSON files, and convert nested JSON into Pandas DataFrames for visualization.",
+      "beginnerTheory": "JSON (JavaScript Object Notation) is the most common data format for APIs. Python's built-in json module parses JSON text into Python dicts/lists. json.loads() parses a string; json.load() reads a file. Once in Python, convert to a Pandas DataFrame for visualization.",
+      "advancedTheory": "Nested JSON (objects within objects, or arrays of objects) requires normalization before it can be tabular. pd.json_normalize() flattens nested structures with a configurable separator. For deeply nested data, use record_path to specify the array to extract, and meta to include parent-level fields.",
+      "whyItExists": "Real-world data comes from REST APIs in JSON format. Being able to parse, flatten, and visualize JSON data is a core skill for any data professional working with web data, IoT sensors, or microservices.",
+      "realWorldExample": "A developer pulls weather data from a REST API (JSON), flattens the nested hourly readings into a DataFrame, and plots temperature trends over time.",
+      "businessExample": "An analyst receives sales data from an ERP system as a JSON file with nested customer, order, and product objects, and flattens it into a table for visualization.",
+      "code": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Example: nested JSON from an API\njson_string = \"\"\"\n[\n  {\"id\": 1, \"student\": {\"name\": \"Alice\", \"city\": \"Mumbai\"}, \"marks\": 92, \"grade\": \"A+\"},\n  {\"id\": 2, \"student\": {\"name\": \"Bob\", \"city\": \"Delhi\"}, \"marks\": 75, \"grade\": \"B\"},\n  {\"id\": 3, \"student\": {\"name\": \"Carol\", \"city\": \"Bangalore\"}, \"marks\": 88, \"grade\": \"A\"},\n  {\"id\": 4, \"student\": {\"name\": \"David\", \"city\": \"Chennai\"}, \"marks\": 63, \"grade\": \"D\"},\n  {\"id\": 5, \"student\": {\"name\": \"Eve\", \"city\": \"Pune\"}, \"marks\": 95, \"grade\": \"A+\"}\n]\n\"\"\"\n\n# Parse JSON\ndata = json.loads(json_string)\nprint('Type after parsing:', type(data))\nprint('First record:', data[0])\n\n# Normalize nested JSON to flat DataFrame\ndf_flat = pd.json_normalize(data, sep='_')\nprint('\\nFlat DataFrame columns:', df_flat.columns.tolist())\nprint(df_flat.head())\n\n# Visualize\nplt.figure(figsize=(8, 5))\ncolors = {'A+': '#2ecc71', 'A': '#3498db', 'B': '#f39c12', 'D': '#e74c3c'}\nbar_colors = [colors.get(g, '#95a5a6') for g in df_flat['grade']]\nplt.bar(df_flat['student_name'], df_flat['marks'], color=bar_colors, edgecolor='white')\nplt.title('Student Marks from Parsed JSON')\nplt.ylabel('Marks')\nplt.ylim(0, 110)\nfor i, (name, marks) in enumerate(zip(df_flat['student_name'], df_flat['marks'])):\n    plt.text(i, marks + 1.5, str(marks), ha='center', fontsize=10)\nplt.tight_layout()\nplt.show()\n\nprint('\\nAverage marks:', df_flat['marks'].mean())",
+      "explanation": [
+        {"code": "json.loads(json_string)", "explanation": "Parses a JSON string into a Python list of dicts. Use json.load(f) for file objects."},
+        {"code": "pd.json_normalize(data, sep='_')", "explanation": "Flattens nested dict keys: {student: {name: Alice}} → {student_name: Alice} using '_' separator."},
+        {"code": "df_flat.columns.tolist()", "explanation": "Lists all column names after normalization — helps verify flattening worked correctly."},
+        {"code": "colors.get(g, '#95a5a6')", "explanation": "Gets grade color from dict, falling back to gray for unknown grades."}
+      ],
+      "commonMistakes": [
+        "Using json.load() on a string instead of json.loads()",
+        "Forgetting that pd.DataFrame(data) won't flatten nested dicts — use json_normalize",
+        "Not handling missing/null values in JSON before visualization"
+      ],
+      "debuggingTips": [
+        "Validate JSON syntax at jsonlint.com or json.tool: echo '{}' | python -m json.tool",
+        "Print type(data) after parsing — should be list or dict",
+        "Use pd.json_normalize(data).info() to check dtypes and null counts"
+      ],
+      "practiceExercises": [
+        {"title": "Sales JSON Parse", "description": "The sales data is loaded as a list of dicts. Use pd.json_normalize() on it and create a bar chart of total revenue by Product.", "hint": "df.groupby('Product')['Revenue'].sum() after normalization", "starterCode": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Convert the loaded dataset back to JSON and re-parse\njson_str = df.to_json(orient='records')\ndata = json.loads(json_str)\n\n# Normalize and visualize\ndf_n = pd.json_normalize(data)\nprint(df_n.head())\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Deeply Nested JSON", "description": "Parse a 3-level nested JSON: company > department > employees > {name, salary}. Visualize average salary by department.", "hint": "Use pd.json_normalize(data, record_path=['departments', 'employees'], meta=['company_name', ['departments', 'name']])"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What is the difference between json.loads() and json.load()?", "options": ["loads for lists, load for dicts", "loads parses a string; load reads a file object", "They are identical", "loads is faster"], "correctAnswer": 1},
+        {"question": "What does pd.json_normalize() do?", "options": ["Sorts JSON keys", "Flattens nested JSON into a flat DataFrame", "Validates JSON syntax", "Encodes data as JSON"], "correctAnswer": 1},
+        {"question": "What data structure does json.loads() return for a JSON array?", "options": ["tuple", "numpy array", "Python list", "Pandas Series"], "correctAnswer": 2}
+      ],
+      "interviewQuestions": [
+        "How do you handle a JSON file with inconsistent or missing keys?",
+        "What is the sep parameter in pd.json_normalize() and why does it matter?",
+        "How would you parse a paginated API response that returns JSON arrays per page?"
+      ]
+    },
+    {
+      "id": "api_visualization",
+      "title": "API Data Visualization",
+      "overview": "Fetch live JSON data from REST APIs and visualize it directly — completing the full data pipeline in Python.",
+      "beginnerTheory": "REST APIs return JSON responses. Python's requests library fetches this data: response = requests.get(url); data = response.json(). You then follow the same parse → normalize → visualize pipeline from the previous lesson. Many public APIs require no authentication.",
+      "advancedTheory": "Best practices: always check response.status_code before using data. Handle pagination (APIs often return data in pages). Cache responses to avoid re-fetching. In Pyodide (browser Python), use pyodide.http.open_url() or pyfetch() instead of requests. JSON schema validation with jsonschema ensures API responses match expected structure.",
+      "whyItExists": "Real data analysts don't just work with static CSV files — they pull live data from business systems (Salesforce, Google Analytics, weather APIs) and visualize it. This is the complete modern data workflow.",
+      "realWorldExample": "A fintech company pulls stock price data from Yahoo Finance's JSON API every minute and updates a live dashboard chart.",
+      "businessExample": "A marketing analyst fetches Google Analytics visitor data via JSON API and creates a weekly trend visualization automatically every Monday morning.",
+      "code": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Simulated API response (what a real API returns)\n# In production: response = requests.get(url); api_data = response.json()\napi_response = json.dumps({\n    'status': 'success',\n    'data': {\n        'period': '2024-Q4',\n        'metrics': [\n            {'month': 'Oct', 'visitors': 125000, 'conversions': 3200, 'revenue': 89500},\n            {'month': 'Nov', 'visitors': 148000, 'conversions': 4100, 'revenue': 112000},\n            {'month': 'Dec', 'visitors': 195000, 'conversions': 5800, 'revenue': 158000}\n        ]\n    }\n})\n\n# Parse the response\nresponse = json.loads(api_response)\nprint('Status:', response['status'])\nprint('Period:', response['data']['period'])\n\n# Extract metrics\ndf_api = pd.json_normalize(response['data']['metrics'])\ndf_api['conversion_rate'] = (df_api['conversions'] / df_api['visitors'] * 100).round(2)\nprint(df_api)\n\n# Visualize\nfig, axes = plt.subplots(1, 3, figsize=(14, 5))\nfig.suptitle(f\"Q4 Dashboard — {response['data']['period']}\", fontsize=14)\n\naxes[0].bar(df_api['month'], df_api['visitors'], color='steelblue')\naxes[0].set_title('Monthly Visitors')\naxes[0].yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{x/1000:.0f}K'))\n\naxes[1].bar(df_api['month'], df_api['revenue'], color='coral')\naxes[1].set_title('Revenue ($)')\naxes[1].yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\naxes[2].plot(df_api['month'], df_api['conversion_rate'], 'o-', color='green', lw=2)\naxes[2].set_title('Conversion Rate (%)')\naxes[2].set_ylim(0, 5)\n\nfor ax in axes:\n    ax.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.show()\nprint('API data visualized!')",
+      "explanation": [
+        {"code": "response['data']['metrics']", "explanation": "Navigates nested JSON: response dict → data dict → metrics list."},
+        {"code": "pd.json_normalize(response['data']['metrics'])", "explanation": "Converts the metrics list-of-dicts into a flat DataFrame with one row per month."},
+        {"code": "df_api['conversions'] / df_api['visitors'] * 100", "explanation": "Computes a derived metric (conversion rate) directly from parsed API data."}
+      ],
+      "commonMistakes": [
+        "Not checking response.status_code — silently visualizing error pages",
+        "Accessing nested JSON without null checks — KeyError on missing fields",
+        "Not caching API responses — hitting rate limits during development"
+      ],
+      "debuggingTips": [
+        "Print json.dumps(response, indent=2) to inspect nested structure",
+        "Use response.get('data', {}) to safely access optional keys",
+        "Add try/except around network calls for production robustness"
+      ],
+      "practiceExercises": [
+        {"title": "Parse Sales API Response", "description": "Given a simulated JSON API response with region sales data, parse it and create a visualization.", "hint": "Use json.loads() and pd.json_normalize()", "starterCode": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\napi_data = '{\"status\":\"ok\",\"regions\":[{\"name\":\"North\",\"revenue\":320000},{\"name\":\"South\",\"revenue\":285000},{\"name\":\"East\",\"revenue\":198000},{\"name\":\"West\",\"revenue\":242000}]}'\n\n# Parse and visualize\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Paginated JSON", "description": "Write code to simulate fetching and combining paginated JSON responses (3 pages, 5 records each) into one DataFrame for visualization.", "hint": "Create a list of page responses, pd.concat() the DataFrames"}
+      ],
+      "assessmentQuestions": [
+        {"question": "How do you safely access a nested JSON key that might not exist?", "options": ["json['key']", "json.get('key', default)", "json[key]", "json.find('key')"], "correctAnswer": 1},
+        {"question": "What HTTP status code indicates a successful API response?", "options": ["404", "500", "200", "301"], "correctAnswer": 2}
+      ],
+      "interviewQuestions": [
+        "How do you handle rate limiting when fetching data from an API?",
+        "What is the difference between JSON API endpoints and GraphQL?",
+        "How do you cache API responses in Python to avoid repeated requests?"
+      ]
+    },
+    {
+      "id": "json_pandas",
+      "title": "JSON to Pandas Pipeline",
+      "overview": "Master the complete pipeline from complex nested JSON structures to analysis-ready Pandas DataFrames.",
+      "beginnerTheory": "Most JSON from real APIs is nested — orders contain customers, which contain addresses, which contain coordinates. pd.json_normalize() handles one level of nesting with sep='_'. For multiple levels, use record_path to specify the repeated array, and meta to include parent fields.",
+      "advancedTheory": "record_path can be a list of keys to navigate: record_path=['orders', 'items'] extracts the items array nested two levels deep. meta specifies parent-level fields to include: meta=['customer_id', 'customer_name']. errors='ignore' handles inconsistent schemas where some records lack certain keys.",
+      "whyItExists": "Real API data is almost always nested. Analysts who can't flatten complex JSON are blocked at the data ingestion step — they can't analyze what they can't tabulate. This skill is critical for modern data work.",
+      "realWorldExample": "An analyst normalizes Shopify order export JSON (orders > line_items > product details) into a flat DataFrame for sales analysis.",
+      "businessExample": "A data engineer flattens a healthcare EHR JSON export (patients > visits > diagnoses > codes) into a relational table for a hospital reporting system.",
+      "code": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Complex nested JSON: company with departments and employees\ncompany_data = json.loads(\"\"\"\n{\n  \"company\": \"TechCorp\",\n  \"departments\": [\n    {\n      \"name\": \"Engineering\",\n      \"budget\": 2500000,\n      \"employees\": [\n        {\"name\": \"Alice\", \"role\": \"Senior Dev\", \"salary\": 120000},\n        {\"name\": \"Bob\", \"role\": \"Junior Dev\", \"salary\": 80000},\n        {\"name\": \"Carol\", \"role\": \"Lead Dev\", \"salary\": 140000}\n      ]\n    },\n    {\n      \"name\": \"Marketing\",\n      \"budget\": 1200000,\n      \"employees\": [\n        {\"name\": \"David\", \"role\": \"Manager\", \"salary\": 95000},\n        {\"name\": \"Eve\", \"role\": \"Analyst\", \"salary\": 72000}\n      ]\n    },\n    {\n      \"name\": \"HR\",\n      \"budget\": 800000,\n      \"employees\": [\n        {\"name\": \"Frank\", \"role\": \"HR Lead\", \"salary\": 85000},\n        {\"name\": \"Grace\", \"role\": \"Recruiter\", \"salary\": 65000}\n      ]\n    }\n  ]\n}\n\"\"\")\n\n# Flatten employees with department name as parent field\ndf_emp = pd.json_normalize(\n    company_data['departments'],\n    record_path='employees',\n    meta=['name', 'budget'],\n    meta_prefix='dept_'\n)\nprint(df_emp)\n\n# Visualize salary by department\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5))\nfig.suptitle(f\"{company_data['company']} — Employee Analytics\", fontsize=14)\n\ndept_avg = df_emp.groupby('dept_name')['salary'].mean().sort_values(ascending=False)\nax1.bar(dept_avg.index, dept_avg.values, color=['#4C72B0', '#DD8452', '#55A868'])\nax1.set_title('Average Salary by Department')\nax1.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\nax2.scatter(df_emp['salary'], range(len(df_emp)), c=['#4C72B0','#4C72B0','#4C72B0','#DD8452','#DD8452','#55A868','#55A868'], s=100)\nfor i, (_, row) in enumerate(df_emp.iterrows()):\n    ax2.text(row['salary'] + 500, i, f\"{row['name']} ({row['role']})\", va='center', fontsize=9)\nax2.set_title('Individual Salaries')\nax2.set_xlabel('Salary ($)')\nax2.set_yticks([])\nax2.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))\n\nplt.tight_layout()\nplt.show()\nprint('Total employees:', len(df_emp))\nprint('Company payroll:', df_emp['salary'].sum())",
+      "explanation": [
+        {"code": "pd.json_normalize(data, record_path='employees', meta=['name','budget'], meta_prefix='dept_')", "explanation": "Flattens the employees array from each department, bringing dept name and budget as prefix 'dept_' columns."},
+        {"code": "company_data['departments']", "explanation": "Extracts the list of department objects to normalize — the top level to start from."},
+        {"code": "meta_prefix='dept_'", "explanation": "Adds 'dept_' prefix to parent-level fields to avoid name collisions with employee fields."}
+      ],
+      "commonMistakes": [
+        "Not using meta_prefix — parent and child fields may have same name, causing collision",
+        "Using record_path='employees' when it should be ['departments', 'employees']",
+        "Forgetting that normalize works on the list of parent objects, not the root"
+      ],
+      "debuggingTips": [
+        "Inspect structure first: print(json.dumps(data, indent=2))",
+        "Start normalization at the immediate parent of the array you want",
+        "Use errors='ignore' in meta when some records lack parent fields"
+      ],
+      "practiceExercises": [
+        {"title": "Orders JSON Flatten", "description": "Normalize a nested JSON with customers who have a list of orders, extracting customer_name as a parent field.", "hint": "Use record_path='orders' and meta=['customer_name']", "starterCode": "import json\nimport pandas as pd\n\norders_json = '{\"customers\":[{\"customer_name\":\"Alice\",\"orders\":[{\"id\":1,\"product\":\"Laptop\",\"amount\":999},{\"id\":2,\"product\":\"Phone\",\"amount\":699}]},{\"customer_name\":\"Bob\",\"orders\":[{\"id\":3,\"product\":\"Tablet\",\"amount\":499}]}]}'\ndata = json.loads(orders_json)\n\n# Normalize and visualize\ndf = pd.json_normalize(data['customers'], record_path='orders', meta=['customer_name'])\nprint(df)\n"}
+      ],
+      "challengeExercises": [
+        {"title": "Three-Level Nesting", "description": "Create a JSON with 3 levels: company > department > team > members. Normalize to flat and plot member count by department.", "hint": "Use nested record_path: ['teams', 'members'] and meta including both department and team names"}
+      ],
+      "assessmentQuestions": [
+        {"question": "What does the record_path parameter in pd.json_normalize() do?", "options": ["Specifies file path", "Points to the array to extract as rows", "Sets column names", "Controls nesting depth"], "correctAnswer": 1},
+        {"question": "What does meta_prefix do in pd.json_normalize()?", "options": ["Adds metadata to JSON", "Prepends a prefix to parent-level field names", "Sets default values", "Filters columns"], "correctAnswer": 1}
+      ],
+      "interviewQuestions": [
+        "How do you flatten a 3-level nested JSON structure?",
+        "When would you use errors='ignore' in pd.json_normalize()?",
+        "How do you handle a JSON array where some records have extra or missing keys?"
+      ]
+    }
+  ]
+}

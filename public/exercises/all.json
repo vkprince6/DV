@@ -1,0 +1,323 @@
+[
+  {
+    "title": "Simple Line Plot",
+    "module": "matplotlib",
+    "level": "beginner",
+    "description": "Plot y = x^2 for x from 0 to 20. Add a title, X/Y axis labels, and a grid.",
+    "instructions": [
+      "Import matplotlib.pyplot as plt and numpy as np",
+      "Create x = np.arange(0, 21) and y = x**2",
+      "Call plt.plot(x, y) with a blue color",
+      "Add title, xlabel, ylabel, and grid",
+      "Call plt.show()"
+    ],
+    "hint": "Use plt.grid(True, alpha=0.3) for a subtle grid",
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.arange(0, 21)\ny = x ** 2\n\n# Plot with blue color\n# Add title 'Quadratic Function'\n# Add x label 'X' and y label 'Y = X²'\n# Add grid\n# Show the chart\n",
+    "topicIndex": 0
+  },
+  {
+    "title": "Custom Scatter Plot",
+    "module": "matplotlib",
+    "level": "beginner",
+    "description": "Create a scatter plot of random data with 200 points, colored by a third variable, with a colorbar.",
+    "instructions": [
+      "Generate 200 random x, y, and color values using np.random",
+      "Use plt.scatter() with c= and cmap='plasma'",
+      "Add plt.colorbar() with a label",
+      "Set alpha=0.6 and add a title"
+    ],
+    "hint": "Use np.random.randn(200) for the x and y data",
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\nx = np.random.randn(200)\ny = np.random.randn(200)\nc = np.random.rand(200)  # color values\n\n# Create scatter with colormap and colorbar\n",
+    "topicIndex": 1
+  },
+  {
+    "title": "Histogram with Mean Line",
+    "module": "matplotlib",
+    "level": "beginner",
+    "description": "Create a histogram of 1000 random normal values. Add a vertical red dashed line at the mean.",
+    "instructions": [
+      "Generate 1000 values from np.random.normal(70, 15, 1000)",
+      "Plot a histogram with bins=30",
+      "Add a vertical line at the mean using plt.axvline()",
+      "Label the mean line in the legend"
+    ],
+    "hint": "Use plt.axvline(x=data.mean(), color='red', linestyle='--', label='Mean')",
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(42)\ndata = np.random.normal(70, 15, 1000)\n\n# Plot histogram\n# Add vertical line at mean\n# Show legend\n",
+    "topicIndex": 2
+  },
+  {
+    "title": "Grouped Bar Chart",
+    "module": "matplotlib",
+    "level": "intermediate",
+    "description": "Create a grouped bar chart comparing Q1 and Q2 sales for 5 product categories.",
+    "instructions": [
+      "Define 5 categories and two arrays of values",
+      "Use x = np.arange(5) for positions",
+      "Plot two sets of bars offset by width/2",
+      "Add value labels on top of each bar",
+      "Set proper xtick labels, legend, and title"
+    ],
+    "hint": "Use ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + offset, str(val), ha='center')",
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\ncategories = ['Electronics', 'Furniture', 'Clothing', 'Food', 'Books']\nq1 = [45000, 28000, 15000, 32000, 8000]\nq2 = [52000, 31000, 18000, 35000, 11000]\n\nx = np.arange(len(categories))\nwidth = 0.35\n\nfig, ax = plt.subplots(figsize=(10, 6))\n# Plot grouped bars\n# Add value labels\n# Set xticks, legend, title\n",
+    "topicIndex": 3
+  },
+  {
+    "title": "2x2 Dashboard",
+    "module": "matplotlib",
+    "level": "intermediate",
+    "description": "Build a 2x2 subplot dashboard with a line chart, bar chart, histogram, and pie chart.",
+    "instructions": [
+      "Use fig, axes = plt.subplots(2, 2, figsize=(12, 9))",
+      "axes[0,0]: line chart of y=sin(x)",
+      "axes[0,1]: bar chart of 5 random values",
+      "axes[1,0]: histogram of 200 random normal values",
+      "axes[1,1]: pie chart with 4 categories",
+      "Add titles to each subplot and a figure suptitle"
+    ],
+    "hint": "Use fig.suptitle() for the overall title and ax.set_title() for each subplot",
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nfig, axes = plt.subplots(2, 2, figsize=(12, 9))\nfig.suptitle('My Dashboard', fontsize=16)\n\n# axes[0,0] — line plot\n# axes[0,1] — bar chart\n# axes[1,0] — histogram\n# axes[1,1] — pie chart\n\nplt.tight_layout()\nplt.show()\n",
+    "topicIndex": 7
+  },
+  {
+    "title": "Annotated Time Series",
+    "module": "matplotlib",
+    "level": "advanced",
+    "description": "Plot a 12-month revenue trend. Annotate the highest and lowest months with arrows and text boxes.",
+    "instructions": [
+      "Create 12 months of synthetic revenue data",
+      "Find max and min using np.argmax() and np.argmin()",
+      "Use plt.annotate() with arrowprops for both",
+      "Style the annotation text with bbox parameter",
+      "Add axvline at the month of peak revenue"
+    ],
+    "hint": "Use bbox=dict(boxstyle='round,pad=0.3', facecolor='yellow', alpha=0.7)",
+    "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\n\nmonths = np.arange(12)\nrevenue = np.array([45, 52, 48, 61, 58, 72, 68, 75, 82, 79, 88, 95])\nmonth_names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']\n\nplt.figure(figsize=(12, 6))\nplt.plot(months, revenue, 'o-', lw=2.5, color='steelblue')\n\n# Find max and min\n# Annotate both\n# Add axvline at max\n",
+    "topicIndex": 9
+  },
+  {
+    "title": "Seaborn Distribution Overview",
+    "module": "seaborn",
+    "level": "beginner",
+    "description": "Use sns.histplot() to show the salary distribution of employees with a KDE overlay, colored by Department.",
+    "instructions": [
+      "Import seaborn and set theme to 'whitegrid'",
+      "Use sns.histplot(data=df, x='Salary', hue='Department', kde=True)",
+      "Set stat='density' to scale with the KDE",
+      "Add title and show"
+    ],
+    "hint": "The employees dataset (df) is auto-loaded when you select the Employees dataset",
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\n\n# df is the employees dataset\n# Create histogram with KDE overlay\n",
+    "topicIndex": 1
+  },
+  {
+    "title": "Correlation Heatmap",
+    "module": "seaborn",
+    "level": "intermediate",
+    "description": "Create a correlation heatmap for the numeric columns in the employees dataset. Show only the lower triangle and annotate values.",
+    "instructions": [
+      "Select numeric columns: Age, Salary, Experience, Rating",
+      "Compute corr = df[cols].corr()",
+      "Create mask = np.triu(np.ones_like(corr, dtype=bool))",
+      "Use sns.heatmap with annot=True, mask=mask, cmap='coolwarm'",
+      "Set vmin=-1, vmax=1, center=0"
+    ],
+    "hint": "import numpy as np is needed for the mask",
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport numpy as np\n\ncols = ['Age', 'Salary', 'Experience', 'Rating']\ncorr = df[cols].corr()\nmask = np.triu(np.ones_like(corr, dtype=bool))\n\nplt.figure(figsize=(7, 6))\n# Create heatmap\n",
+    "topicIndex": 3
+  },
+  {
+    "title": "Pair Plot Analysis",
+    "module": "seaborn",
+    "level": "intermediate",
+    "description": "Create a pair plot for employees showing Age, Salary, Experience colored by Department.",
+    "instructions": [
+      "Select df[['Age', 'Salary', 'Experience', 'Department']]",
+      "Use sns.pairplot(df_sub, hue='Department', diag_kind='kde', corner=True)",
+      "Add a figure title"
+    ],
+    "hint": "Use g = sns.pairplot(...) then g.fig.suptitle(..., y=1.02) for the title",
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='ticks', palette='Set2')\n\n# df is the employees dataset\ndf_sub = df[['Age', 'Salary', 'Experience', 'Department']]\ng = sns.pairplot(df_sub, hue='Department', diag_kind='kde', corner=True)\ng.fig.suptitle('Employee Pair Analysis', y=1.02)\nplt.show()\n",
+    "topicIndex": 4
+  },
+  {
+    "title": "Split Violin Plot",
+    "module": "seaborn",
+    "level": "advanced",
+    "description": "Create a split violin plot comparing salary distributions by Gender across each Department in the employees dataset.",
+    "instructions": [
+      "Use sns.violinplot with x='Department', y='Salary', hue='Gender'",
+      "Set split=True, inner='quart', palette='Set2'",
+      "Rotate x-tick labels by 45 degrees",
+      "Format y-axis as salary in $K"
+    ],
+    "hint": "Use ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'${x/1000:.0f}K'))",
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\nfig, ax = plt.subplots(figsize=(12, 6))\n\n# df is the employees dataset\n# Create split violin plot\n# Rotate xtick labels\n# Format y axis\n",
+    "topicIndex": 2
+  },
+  {
+    "title": "Plotly Interactive Bar",
+    "module": "plotly",
+    "level": "beginner",
+    "description": "Create an interactive Plotly bar chart of total revenue by product category from the sales dataset.",
+    "instructions": [
+      "Group by Category and sum Revenue",
+      "Use px.bar() with color='Category'",
+      "Add custom hover template showing category and revenue",
+      "Set title and axis labels"
+    ],
+    "hint": "Use df.groupby('Category')['Revenue'].sum().reset_index()",
+    "starterCode": "import plotly.express as px\nimport pandas as pd\n\n# df is the sales dataset\ncat_rev = df.groupby('Category')['Revenue'].sum().reset_index()\n\nfig = px.bar(cat_rev, x='Category', y='Revenue',\n             title='Revenue by Category',\n             color='Category')\nfig.show()\n",
+    "topicIndex": 0
+  },
+  {
+    "title": "Plotly Treemap",
+    "module": "plotly",
+    "level": "intermediate",
+    "description": "Create an interactive treemap showing revenue hierarchy: Region → Category → Product from the sales dataset.",
+    "instructions": [
+      "Group by Region, Category, Product and sum Revenue",
+      "Add a root 'All Sales' column",
+      "Use px.treemap with path=['All', 'Region', 'Category', 'Product']",
+      "Color by Revenue with Blues scale"
+    ],
+    "hint": "agg['All'] = 'All Sales' to add the root level",
+    "starterCode": "import plotly.express as px\nimport pandas as pd\n\n# df is the sales dataset\nagg = df.groupby(['Region', 'Category', 'Product'])['Revenue'].sum().reset_index()\nagg['All'] = 'All Sales'\n\n# Create treemap\n",
+    "topicIndex": 3
+  },
+  {
+    "title": "Interactive Dropdown Chart",
+    "module": "plotly",
+    "level": "advanced",
+    "description": "Create a Plotly line chart of monthly revenue per Region. Add dropdown buttons to show/hide individual regions.",
+    "instructions": [
+      "Create one trace per Region with monthly revenue",
+      "Build updatemenus with buttons to toggle each region's visibility",
+      "Add an 'All Regions' button that shows all traces",
+      "Use hovermode='x unified'"
+    ],
+    "hint": "visibility = [j == i for j in range(n)] creates the boolean mask for each button",
+    "starterCode": "import plotly.graph_objects as go\nimport pandas as pd\n\n# df is the sales dataset\nregions = df['Region'].unique()\nmonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']\n\nfig = go.Figure()\n# Add traces and dropdown buttons\n",
+    "topicIndex": 2
+  },
+  {
+    "title": "Basic WordCloud",
+    "module": "wordcloud",
+    "level": "beginner",
+    "description": "Create a word cloud from a paragraph of text about data science. Use the viridis colormap.",
+    "instructions": [
+      "Import WordCloud and STOPWORDS",
+      "Write a text string about data science topics",
+      "Create WordCloud with width=800, height=400, colormap='viridis'",
+      "Display with plt.imshow() and plt.axis('off')"
+    ],
+    "hint": "Use background_color='white' for a clean look",
+    "starterCode": "from wordcloud import WordCloud, STOPWORDS\nimport matplotlib.pyplot as plt\n\ntext = \"\"\"\nPython data science visualization machine learning analytics\nbusiness intelligence dashboard reports charts graphs\nstatistics pandas numpy matplotlib seaborn plotly\n\"\"\"\n\n# Generate and display word cloud\n",
+    "topicIndex": 0
+  },
+  {
+    "title": "Frequency Word Cloud",
+    "module": "wordcloud",
+    "level": "intermediate",
+    "description": "Generate a word cloud from employee department names, sized by the count of employees in each department.",
+    "instructions": [
+      "Use df['Department'].value_counts().to_dict() for frequencies",
+      "Use WordCloud.generate_from_frequencies(freq_dict)",
+      "Apply a colormap of your choice",
+      "Add a title to the plot"
+    ],
+    "hint": "dept_freq = df['Department'].value_counts().to_dict()",
+    "starterCode": "from wordcloud import WordCloud\nimport matplotlib.pyplot as plt\n\n# df is the employees dataset\ndept_freq = df['Department'].value_counts().to_dict()\nprint('Frequencies:', dept_freq)\n\n# Generate word cloud from frequencies\n",
+    "topicIndex": 2
+  },
+  {
+    "title": "JSON Parse & Plot",
+    "module": "json_visualization",
+    "level": "beginner",
+    "description": "Parse a JSON string containing product sales data and create a bar chart from it.",
+    "instructions": [
+      "Use json.loads() to parse the JSON string",
+      "Convert to a DataFrame with pd.DataFrame()",
+      "Group and sort data as needed",
+      "Create a bar chart with proper labels"
+    ],
+    "hint": "json.loads() returns a Python list of dicts which pd.DataFrame() can directly consume",
+    "starterCode": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\njson_str = '[{\"product\":\"Laptop\",\"sales\":450},{\"product\":\"Phone\",\"sales\":890},{\"product\":\"Tablet\",\"sales\":310},{\"product\":\"Monitor\",\"sales\":540}]'\n\n# Parse JSON\ndata = json.loads(json_str)\n# Create DataFrame and plot\n",
+    "topicIndex": 0
+  },
+  {
+    "title": "Nested JSON Normalize",
+    "module": "json_visualization",
+    "level": "intermediate",
+    "description": "Flatten a nested JSON with departments and employees using pd.json_normalize().",
+    "instructions": [
+      "Parse the provided nested JSON",
+      "Use pd.json_normalize() with record_path='employees' and meta=['dept_name']",
+      "Print the resulting flat DataFrame",
+      "Create a bar chart of average salary by department"
+    ],
+    "hint": "Use meta_prefix='dept_' to avoid column name collisions",
+    "starterCode": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nnested = '{\"departments\":[{\"dept_name\":\"Engineering\",\"employees\":[{\"name\":\"Alice\",\"salary\":120000},{\"name\":\"Bob\",\"salary\":95000}]},{\"dept_name\":\"Marketing\",\"employees\":[{\"name\":\"Carol\",\"salary\":72000},{\"name\":\"David\",\"salary\":68000}]}]}'\ndata = json.loads(nested)\n\n# Normalize and visualize\n",
+    "topicIndex": 2
+  },
+  {
+    "title": "Student Analytics Scatter",
+    "module": "matplotlib",
+    "level": "beginner",
+    "description": "Using the students dataset (auto-loaded), create a scatter plot of Attendance vs Marks with gender-based colors.",
+    "instructions": [
+      "Use the pre-loaded df (students dataset)",
+      "Filter into male and female sub-DataFrames",
+      "Plot each gender as a separate scatter with different colors",
+      "Add legend, title, and axis labels"
+    ],
+    "hint": "male_df = df[df['Gender'] == 'Male']",
+    "starterCode": "import matplotlib.pyplot as plt\n\n# df is the students dataset (select 'Students' in header)\nmale_df = df[df['Gender'] == 'Male']\nfemale_df = df[df['Gender'] == 'Female']\n\nplt.figure(figsize=(9, 6))\n# Plot males and females as separate scatter series\n# Add legend, title, labels\n",
+    "topicIndex": 1
+  },
+  {
+    "title": "Sales Trend Analysis",
+    "module": "seaborn",
+    "level": "intermediate",
+    "description": "Using the sales dataset, create a Seaborn line plot showing revenue trends per Category over months.",
+    "instructions": [
+      "Group by Month and Category, sum Revenue",
+      "Use sns.lineplot with hue='Category'",
+      "Set the month order explicitly",
+      "Add a title and rotate x-tick labels"
+    ],
+    "hint": "Use order parameter or sort the DataFrame by month before plotting",
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\nsns.set_theme(style='whitegrid')\n\n# df is the sales dataset\nmonthly = df.groupby(['Month', 'Category'])['Revenue'].sum().reset_index()\nprint(monthly.head())\n\n# Create lineplot with hue='Category'\n",
+    "topicIndex": 5
+  },
+  {
+    "title": "Employee Grade Distribution",
+    "module": "matplotlib",
+    "level": "beginner",
+    "description": "Create a horizontal bar chart (barh) showing average salary per department, sorted by highest salary.",
+    "instructions": [
+      "Use df.groupby('Department')['Salary'].mean() from employees dataset",
+      "Sort values in ascending order (for barh, this shows highest at top)",
+      "Use plt.barh() with a color gradient",
+      "Format x-axis as $K values"
+    ],
+    "hint": "Use .sort_values(ascending=True) so the highest bar appears at top in horizontal chart",
+    "starterCode": "import matplotlib.pyplot as plt\n\n# df is the employees dataset\navg_sal = df.groupby('Department')['Salary'].mean().sort_values(ascending=True)\nprint(avg_sal)\n\n# Create horizontal bar chart\n",
+    "topicIndex": 3
+  },
+  {
+    "title": "Custom Styled Box Plot",
+    "module": "seaborn",
+    "level": "advanced",
+    "description": "Create a styled Seaborn box plot of student marks by grade with custom palette, swarm overlay, and grade ordering.",
+    "instructions": [
+      "Order grades logically: A+, A, B+, B, C, D, F",
+      "Use sns.boxplot with order parameter and custom palette",
+      "Overlay sns.stripplot on the same axes",
+      "Add mean values as text annotations",
+      "Format with appropriate title and labels"
+    ],
+    "hint": "Call both sns.boxplot(ax=ax) and sns.stripplot(ax=ax, alpha=0.4, dodge=True) with same data",
+    "starterCode": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style='whitegrid')\ngrade_order = ['A+', 'A', 'B+', 'B', 'C', 'D', 'F']\n\nfig, ax = plt.subplots(figsize=(11, 6))\n# Create box plot with order\n# Overlay strip plot\n# Add title and labels\n",
+    "topicIndex": 2
+  }
+]
